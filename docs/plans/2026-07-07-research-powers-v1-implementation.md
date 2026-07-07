@@ -539,12 +539,18 @@ mp = json.loads((ROOT / ".claude-plugin/marketplace.json").read_text())
 for v in [mp["metadata"]["version"]] + [p["version"] for p in mp["plugins"]]:
     if v != VERSION:
         err(f"marketplace.json version {v!r} != plugin.json {VERSION!r}")
+VER_RE = re.compile(r"\bv(\d+\.\d+\.\d+)\b")
+BARE_VER_RE = re.compile(r"\b(\d+\.\d+\.\d+)\b")
+VERSION_CONTEXT_RE = re.compile(r"version|版本", re.I)
 for doc in ["README.md", "README_CN.md", "install.sh", "docs/USER-MANUAL.md", "docs/architecture.md"]:
     p = ROOT / doc
     if not p.exists():
         warn(f"{doc} missing (required at release)"); continue
-    strays = {s for s in re.findall(r"\bv?(\d+\.\d+\.\d+)\b", p.read_text(encoding="utf-8"))} - {VERSION}
-    strays = {s for s in strays if s.split(".")[0] == VERSION.split(".")[0]}
+    strays = set()
+    for line in p.read_text(encoding="utf-8").splitlines():
+        strays |= {s for s in VER_RE.findall(line) if s != VERSION}
+        if VERSION_CONTEXT_RE.search(line):
+            strays |= {s for s in BARE_VER_RE.findall(line) if s != VERSION}
     if strays:
         err(f"{doc}: stray version(s) {sorted(strays)} != {VERSION}")
 
@@ -553,7 +559,7 @@ skill_dirs = sorted(d for d in (ROOT / "skills").iterdir()
                     if d.is_dir() and (d / "SKILL.md").exists())
 commands = sorted((ROOT / "commands").glob("*.md"))
 n_skills, n_commands = len(skill_dirs), len(commands)
-if n_skills == 0:
+if n_skills == 0 and n_commands == 0:
     warn("no skills yet")
 elif n_skills != n_commands:
     err(f"skills ({n_skills}) != commands ({n_commands})")
@@ -577,7 +583,7 @@ for d in skill_dirs:
         if not dv.startswith("Use when"): err(f"{d.name}: description must start with 'Use when'")
     # 4. plugin-root anchoring: any reference to plugin files must be anchored
     for i, line in enumerate(text.splitlines(), 1):
-        if "CLAUDE_PLUGIN_ROOT" in line: continue
+        line = re.sub(r"\$\{CLAUDE_PLUGIN_ROOT\}[^\s`'\")\]]*", "", line)
         if re.search(r"(?<![\w$/{])(scripts|references|domains|mcp-server)/[\w./-]+\.(py|yaml|yml|md|json|csv)", line):
             err(f"{d.name}/SKILL.md:{i}: plugin file referenced without ${{CLAUDE_PLUGIN_ROOT}}")
 
@@ -585,7 +591,7 @@ for d in skill_dirs:
 readme = ROOT / "README.md"
 if readme.exists() and n_skills:
     txt = readme.read_text(encoding="utf-8")
-    m = re.search(r"(\d+)\s+skills", txt)
+    m = re.search(r"(\d+)\s+skills", txt, re.I)
     if m and int(m.group(1)) != n_skills:
         err(f"README claims {m.group(1)} skills, disk has {n_skills}")
 
@@ -625,10 +631,12 @@ for d in skill_dirs:
     try:
         data = json.loads(ep.read_text(encoding="utf-8"))
         cases = data.get("cases", [])
-        assert cases, "empty cases"
+        if not cases:
+            raise ValueError("empty cases")
         for c in cases:
             for k in ("scenario", "input", "expected_behaviors", "forbidden_behaviors"):
-                assert k in c, f"case missing key {k}"
+                if k not in c:
+                    raise ValueError(f"case missing key {k}")
     except Exception as e:
         err(f"evals/{d.name}/evals.json invalid: {e}")
 
