@@ -1,0 +1,34 @@
+{
+  "name": "research-powers",
+  "owner": { "name": "Stefansong", "email": "stefan@btch-uro-ai-lab.com" },
+  "metadata": {
+    "description": "All-domain research methodology framework: 21 skills, 3 domain packs, 4-source literature MCP, 6-gate verification",
+    "version": "1.0.0"
+  },
+  "plugins": [
+    {
+      "name": "research-powers",
+      "source": "./",
+      "description": "From hypothesis to publication in any research field. 21 skills with domain packs (medical / AI-CS / natural science), bundled PubMed+arXiv+CrossRef+Semantic Scholar MCP search, citation export to EndNote/Zotero/BibTeX, hard checkpoints and 6-gate pre-submission verification.",
+      "version": "1.0.0",
+      "author": { "name": "BTCH Uro AI Lab" },
+      "homepage": "https://github.com/Stefansong/research-powers",
+      "repository": "https://github.com/Stefansong/research-powers",
+      "license": "MIT",
+      "keywords": ["research", "methodology", "academic", "literature", "statistics", "manuscript", "peer-review", "domain-packs"],
+      "category": "research",
+      "tags": ["research", "science", "publication", "methodology", "medical", "ai", "natural-science"],
+      "interface": {
+        "displayName": "Research-Powers",
+        "shortDescription": "All-domain research methodology: 21 skills + domain packs + literature MCP",
+        "defaultPrompt": [
+          "帮我把这个想法变成可检验的研究问题",
+          "Design a benchmark study for my model",
+          "检查我的稿件是否符合投稿规范"
+        ],
+        "brandColor": "#0F766E"
+      },
+      "strict": false
+    }
+  ]
+}

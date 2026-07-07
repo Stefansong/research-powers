@@ -1,0 +1,26 @@
+{
+  "name": "research-powers",
+  "description": "All-domain research methodology framework — 21 skills covering the full research pipeline (question → literature → design → data → analysis → figures → manuscript → submission) with domain packs (medical / ai-cs / natural-science), a bundled 4-source literature MCP server (PubMed, arXiv, CrossRef, Semantic Scholar), citation export (.ris/.bib/.enw), 6-gate pre-submission verification, and per-skill evals.",
+  "version": "1.0.0",
+  "author": { "name": "BTCH Uro AI Lab" },
+  "license": "MIT",
+  "homepage": "https://github.com/Stefansong/research-powers",
+  "repository": "https://github.com/Stefansong/research-powers",
+  "keywords": ["research", "methodology", "academic-writing", "literature-search", "statistics", "figures", "manuscript", "peer-review", "reporting-standards", "arxiv", "pubmed", "crossref", "semantic-scholar", "domain-packs", "citation-export"],
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "startup|clear|compact",
+        "hooks": [
+          { "type": "command", "command": "${CLAUDE_PLUGIN_ROOT}/hooks/session-start.sh" }
+        ]
+      }
+    ]
+  },
+  "mcpServers": {
+    "research-search": {
+      "command": "python3",
+      "args": ["${CLAUDE_PLUGIN_ROOT}/mcp-server/server.py"]
+    }
+  }
+}
