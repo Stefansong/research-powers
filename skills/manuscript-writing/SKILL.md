@@ -25,7 +25,7 @@ description: Use when drafting a research manuscript (original research, review,
 读取 `.rp-user-profile.json` 的 `domains` 数组（缺失则先问用户，写回 profile）。
 本 skill 需要的领域内容：`venue-templates.yaml`（目标 venue 的字数/页数上限、摘要格式、章节结构、附录/LaTeX/匿名化等特殊要求）
 
-- 对每个激活领域 `<d>`，读取 `${CLAUDE_PLUGIN_ROOT}/domains/<d>/<所需文件>`
+- 对每个激活领域 `<d>`，读取 `${CLAUDE_PLUGIN_ROOT}/domains/<d>/venue-templates.yaml`
 - **多领域取并集**（例：medical+ai-cs 的稿件要同时满足两个包的规范）
 - 领域未覆盖 → 使用本 skill Workflow 中的通用指引，并提示用户可按
   `${CLAUDE_PLUGIN_ROOT}/domains/_schema.md` 贡献新领域包

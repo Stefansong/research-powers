@@ -103,7 +103,7 @@ cd research-powers
 
 RP：   使用 research-question-formulation 明确问题和假设
       → literature-synthesis 检索 PubMed + arXiv + CrossRef + Semantic Scholar
-      → study-design（Type C：AI/ML）设计验证研究
+      → study-design（computational-benchmark）设计验证研究
       → venue-selection 选择目标期刊/会议
       → data-analysis-planning 编写分析计划
       → …（完整流水线，每步之后都有确认点）

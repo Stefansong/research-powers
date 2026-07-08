@@ -24,7 +24,7 @@ description: Use when simulating peer review to identify problems before submiss
 读取 `.rp-user-profile.json` 的 `domains` 数组（缺失则先问用户，写回 profile）。
 本 skill 需要的领域内容：`reporting-standards/standards-index.yaml` + `ethics.yaml`（校准审稿维度；ai-cs 域另触发第 5 位复现性 reviewer）
 
-- 对每个激活领域 `<d>`，读取 `${CLAUDE_PLUGIN_ROOT}/domains/<d>/<所需文件>`
+- 对每个激活领域 `<d>`，读取 `${CLAUDE_PLUGIN_ROOT}/domains/<d>/reporting-standards/standards-index.yaml` 与 `${CLAUDE_PLUGIN_ROOT}/domains/<d>/ethics.yaml`
 - **多领域取并集**（例：medical+ai-cs 的稿件要同时满足两个包的规范）
 - 领域未覆盖 → 使用本 skill Workflow 中的通用指引，并提示用户可按
   `${CLAUDE_PLUGIN_ROOT}/domains/_schema.md` 贡献新领域包

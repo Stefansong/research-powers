@@ -27,7 +27,7 @@ description: Use when exporting manuscript markdown into venue-formatted .docx f
 读取 `.rp-user-profile.json` 的 `domains` 数组（缺失则先问用户，写回 profile）。
 本 skill 需要的领域内容：`venue-templates.yaml`（排版格式家族、章节顺序、字数/图表/参考文献限制）
 
-- 对每个激活领域 `<d>`，读取 `${CLAUDE_PLUGIN_ROOT}/domains/<d>/<所需文件>`
+- 对每个激活领域 `<d>`，读取 `${CLAUDE_PLUGIN_ROOT}/domains/<d>/venue-templates.yaml`
 - **多领域取并集**（例：medical+ai-cs 的稿件要同时满足两个包的规范）
 - 领域未覆盖 → 使用本 skill Workflow 中的通用指引，并提示用户可按
   `${CLAUDE_PLUGIN_ROOT}/domains/_schema.md` 贡献新领域包

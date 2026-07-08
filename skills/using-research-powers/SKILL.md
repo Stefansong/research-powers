@@ -125,7 +125,7 @@ research-question-formulation
 literature-synthesis
   └─ 报告: 检索结果 + Gap → 用户确认 ✓
       │
-study-design (内置 Type A-E router)
+study-design（统一入口，按研究类型分诊：experimental/observational/computational-benchmark/simulation/qualitative/survey）
   └─ 报告: 研究方案摘要 → ⚠️ Hard Checkpoint: 用户必须确认研究方案（锁定研究类型+主要结局）
       │
 venue-selection
@@ -182,13 +182,14 @@ submission-preparation
 | 并行协作 / agent team | team-collaboration |
 | 写完了 / 可以投了 | **pre-submission-verification (MANDATORY — 6-Gate)** |
 
-**研究类型路由（全部在 `study-design` 内部）：**
-- 临床（RCT/队列/横断面/交叉/非劣效/适应性/真实世界/注册研究）→ Type A
-- 基础（细胞/动物/分子）→ Type B
-- AI/ML（影像/视频/LLM/器械）→ Type C
-- 定性（访谈/焦点小组/扎根理论/混合方法）→ Type D
-- 问卷/调查/Delphi → Type E
-- 多类型 → 叠加使用
+**研究类型路由（全部在 `study-design` 内部，按 `design-typology.yaml` 判定 6 类）：**
+- experimental — 实验研究（RCT/材料工程对照实验/A-B test/细胞动物分子实验等施加干预并设对照的研究）
+- observational — 观察研究（队列/病例对照/横断面/真实世界/注册研究等不施加干预的研究）
+- computational-benchmark — 计算基准/模型评测（模型横评/数据集基准/ablation/leaderboard）
+- simulation — 仿真研究（数值模拟/Monte Carlo/有限元/数字孪生）
+- qualitative — 定性研究（访谈/焦点小组/扎根理论/现象学）
+- survey — 问卷/量表（横断面问卷/量表开发验证/Delphi）
+- 多类型 → 叠加使用（如混合方法：定性+问卷）
 
 ## Mandatory Pipeline
 

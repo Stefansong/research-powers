@@ -25,7 +25,7 @@ description: Use when planning statistical analysis before execution. Triggers o
 读取 `.rp-user-profile.json` 的 `domains` 数组（缺失则先问用户，写回 profile）。
 本 skill 需要的领域内容：`study-templates/`（组学等领域特有分析方法模板，如 medical 包的 `omics-methods.md`）
 
-- 对每个激活领域 `<d>`，读取 `${CLAUDE_PLUGIN_ROOT}/domains/<d>/<所需文件>`
+- 对每个激活领域 `<d>`，读取 `${CLAUDE_PLUGIN_ROOT}/domains/<d>/study-templates/`
 - **多领域取并集**（例：medical+ai-cs 的稿件要同时满足两个包的规范）
 - 领域未覆盖 → 使用本 skill Workflow 中的通用指引，并提示用户可按
   `${CLAUDE_PLUGIN_ROOT}/domains/_schema.md` 贡献新领域包
@@ -76,7 +76,7 @@ description: Use when planning statistical analysis before execution. Triggers o
 
 ## AI/ML Research SAP Extension
 
-当研究类型为 AI/ML（从 study-design Type C 传入）时，SAP 必须额外覆盖第 8-16 部分。
+当研究类型为 AI/ML（从 study-design 的 computational-benchmark 类型传入）时，SAP 必须额外覆盖第 8-16 部分。
 
 **方法细节**（模型架构 / 训练超参 / 数据增强 / 类别不平衡 / 消融实验 / 模型比较检验 DeLong/McNemar/Bootstrap / 可解释性 Grad-CAM/SHAP / 不确定性量化 MC Dropout/ECE）→ 加载 `${CLAUDE_PLUGIN_ROOT}/skills/data-analysis-planning/references/stat-method-decision-tree.yaml` 的 AI/ML 部分（`deep_learning_*`、`model_comparison`、`uncertainty_quantification`、`explainability`）。
 
@@ -84,7 +84,7 @@ SAP 必须列出的额外章节：
 
 - **8. 模型架构选择** — 候选模型 + 基线 + 预训练策略（依据见 yaml）
 - **9. 训练策略** — 超参须可复现（必报项见 yaml `deep_learning_training.hyperparameter_reporting`）
-- **10. 数据划分方案** — 见下表（按患者级别划分）
+- **10. 数据划分方案** — 见下表（按实体级别划分）
 - **11. 数据增强策略** — 须**预先**规划；禁止在测试集做增强（TTA 除外）
 - **12. 类别不平衡处理** — 评估层面**不用 accuracy**，用 AUROC/AUPRC/F1
 - **13. 消融实验** — baseline → +A → +B → full，固定相同划分与随机种子
@@ -92,19 +92,19 @@ SAP 必须列出的额外章节：
 - **15. 模型可解释性方案** — ≥3-5 例典型案例（typical/best/worst）
 - **16. 不确定性量化** — 安全关键应用须做（含校准 ECE + reliability diagram）
 
-### 数据划分方案（与 study-design Type C 共用同一表）
+### 数据划分方案（与 study-design computational-benchmark 类型共用同一表）
 
 | 数据量 | 推荐方案 | 关键策略 |
 |--------|---------|---------|
-| n > 1000 | 标准 train/val/test (60/20/20) | 按患者级别划分 |
-| n = 200-1000 | K-fold cross-validation (K=5) | 每折按患者划分，报告均值±SD |
+| n > 1000 | 标准 train/val/test (60/20/20) | 按实体级别划分 |
+| n = 200-1000 | K-fold cross-validation (K=5) | 每折按实体划分，报告均值±SD |
 | n = 50-200 | 迁移学习 + nested CV | 使用预训练权重（ImageNet/领域预训练）|
 | n < 50 | **强警告**：深度学习样本不足；改用 leave-one-out CV 或经典 ML，外部验证为**强制**项 | 在 Limitations 中充分讨论 |
 
 SAP 特有判断（不在 yaml 中）：
-- **必须按患者 ID 划分**（同一患者的多张图像不能分在不同集合）——SAP 须写明患者级划分逻辑
+- **按实体级别划分**（同一实体——患者/被试/文档来源/机构——的多条样本不得跨越 train/test）——SAP 须写明实体级划分逻辑
 - 报告划分的**随机种子**和各集合的**类别分布**
-- 这些指标必须与 study-design Type C protocol 一致；新增指标标记为 post-hoc / exploratory
+- 这些指标必须与 study-design 的 computational-benchmark 类型 protocol 一致；新增指标标记为 post-hoc / exploratory
 
 ## Common Mistakes
 
@@ -142,8 +142,8 @@ SAP 特有判断（不在 yaml 中）：
 ### 强制衔接
 - 计划完成后 → 传递给 `statistical-analysis` 执行
 
-### 与 study-design Type C 的衔接
-- 从 Type C protocol 接收：评估指标、数据划分方案、Ground Truth 定义
+### 与 study-design computational-benchmark 类型的衔接
+- 从 computational-benchmark 类型 protocol 接收：评估指标、数据划分方案、Ground Truth 定义
 - SAP 中这些指标必须与 protocol 一致
 - 如需新增指标 → 标记为 post-hoc / exploratory
 

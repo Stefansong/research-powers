@@ -28,7 +28,7 @@ description: Use when a research project benefits from multi-agent parallel work
 读取 `.rp-user-profile.json` 的 `domains` 数组（缺失则先问用户，写回 profile）。
 本 skill 需要的领域内容：无（领域无关）
 
-- 对每个激活领域 `<d>`，读取 `${CLAUDE_PLUGIN_ROOT}/domains/<d>/<所需文件>`
+- （本 skill 领域无关，通常无需加载领域包文件）
 - **多领域取并集**（例：medical+ai-cs 的稿件要同时满足两个包的规范）
 - 领域未覆盖 → 使用本 skill Workflow 中的通用指引，并提示用户可按
   `${CLAUDE_PLUGIN_ROOT}/domains/_schema.md` 贡献新领域包

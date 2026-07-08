@@ -103,7 +103,7 @@ You:  "I want to study whether a transformer model improves early sepsis detecti
 
 RP:   Using research-question-formulation to define the question + hypothesis
       → literature-synthesis to search PubMed + arXiv + CrossRef + Semantic Scholar
-      → study-design (Type C: AI/ML) to design the validation study
+      → study-design (computational-benchmark) to design the validation study
       → venue-selection to pick the target journal/conference
       → data-analysis-planning to write the analysis plan
       → … (full pipeline, with a checkpoint after every step)

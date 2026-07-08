@@ -14,7 +14,7 @@ description: Use when a manuscript is declared complete or ready for submission 
 - 用户声称论文"完成"或"准备投稿"时 → **自动触发**
 - manuscript-writing skill 宣布完成时 → **自动触发**
 - 用户要求生成 Cover Letter 时 → **自动触发**
-- 用户直接调用 `/rp:check-standards` 时
+- 用户直接调用 `/rp:reporting-standards` 时
 
 ## When NOT to Use
 
@@ -26,7 +26,7 @@ description: Use when a manuscript is declared complete or ready for submission 
 读取 `.rp-user-profile.json` 的 `domains` 数组（缺失则先问用户，写回 profile）。
 本 skill 需要的领域内容：`reporting-standards/standards-index.yaml` + `ethics.yaml`（Gate 1 规范匹配 + Gate 5 伦理核对）
 
-- 对每个激活领域 `<d>`，读取 `${CLAUDE_PLUGIN_ROOT}/domains/<d>/<所需文件>`
+- 对每个激活领域 `<d>`，读取 `${CLAUDE_PLUGIN_ROOT}/domains/<d>/reporting-standards/standards-index.yaml` 与 `${CLAUDE_PLUGIN_ROOT}/domains/<d>/ethics.yaml`
 - **多领域取并集**（例：medical+ai-cs 的稿件要同时满足两个包的规范）
 - 领域未覆盖 → 使用本 skill Workflow 中的通用指引，并提示用户可按
   `${CLAUDE_PLUGIN_ROOT}/domains/_schema.md` 贡献新领域包
