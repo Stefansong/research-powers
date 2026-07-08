@@ -119,7 +119,7 @@ def search_papers(query, sources=None, year_from=None, year_to=None, limit=20):
 
     merged, per_source_totals = merge.dedupe_and_merge(results_by_source, source_order)
 
-    cap = max(1, int(limit)) if limit else len(merged)
+    cap = len(merged) if limit is None else max(0, int(limit))
     return {"results": merged[:cap], "per_source_totals": per_source_totals}
 
 

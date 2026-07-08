@@ -173,6 +173,32 @@ def test_search_papers_respects_limit(monkeypatch):
     assert len(result["results"]) == 3
 
 
+def test_search_papers_limit_zero_returns_zero_results_not_unlimited(monkeypatch):
+    """Task-24-review Fix 1: limit=0 is a valid, meaningful request for zero
+    results -- it must not be treated as falsy-therefore-unlimited."""
+    monkeypatch.setattr(
+        server.pubmed, "search",
+        lambda *a, **kw: [_paper("1", "pubmed", "Paper A", 2021, doi="10.1/a")],
+    )
+    monkeypatch.setattr(server.arxiv, "search", lambda *a, **kw: [])
+    monkeypatch.setattr(server.crossref, "search", lambda *a, **kw: [])
+    monkeypatch.setattr(server.semanticscholar, "search", lambda *a, **kw: [])
+
+    result = server.search_papers("x", sources=["pubmed", "arxiv", "crossref", "semanticscholar"], limit=0)
+    assert result["results"] == []
+
+
+def test_search_papers_default_limit_still_caps_at_twenty(monkeypatch):
+    many = [_paper(str(i), "pubmed", f"Paper {i}", 2020, doi=f"10.1/{i}") for i in range(30)]
+    monkeypatch.setattr(server.pubmed, "search", lambda *a, **kw: many)
+    monkeypatch.setattr(server.arxiv, "search", lambda *a, **kw: [])
+    monkeypatch.setattr(server.crossref, "search", lambda *a, **kw: [])
+    monkeypatch.setattr(server.semanticscholar, "search", lambda *a, **kw: [])
+
+    result = server.search_papers("x", sources=["pubmed", "arxiv", "crossref", "semanticscholar"])
+    assert len(result["results"]) == 20
+
+
 # ---------------------------------------------------------------------------
 # get_metadata
 # ---------------------------------------------------------------------------

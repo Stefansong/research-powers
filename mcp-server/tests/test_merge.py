@@ -32,17 +32,30 @@ def _paper(id_, source, title, year, doi=None, abstract=None):
     }
 
 
-def test_dedupe_by_doi_prefers_earlier_source_in_order():
+def test_dedupe_by_doi_prefers_earlier_source_for_scalar_fields_but_labels_both_sources():
+    """Task-24-review Fix 2: a multi-source hit must be labeled with ALL
+    hitting sources (joined by "+", ordered by source_order), and scalar
+    fields must backfill from lower-priority sources when the higher-priority
+    source's value is missing/empty -- not winner-take-all."""
     results_by_source = {
-        "pubmed": [_paper("1", "pubmed", "Deep Learning for X", 2021, doi="10.1/ABC", abstract="pubmed abstract")],
+        "pubmed": [_paper("1", "pubmed", "Deep Learning for X", 2021, doi="10.1/ABC", abstract=None)],
         "crossref": [_paper("10.1/abc", "crossref", "Deep Learning for X", 2021, doi="10.1/abc", abstract="crossref abstract")],
     }
+    # give crossref's copy a venue the pubmed copy lacks
+    results_by_source["pubmed"][0]["venue"] = ""
+    results_by_source["crossref"][0]["venue"] = "Crossref Venue"
+
     merged, totals = merge.dedupe_and_merge(results_by_source, ["pubmed", "crossref"])
 
     assert len(merged) == 1
-    # pubmed listed first in source_order -> its copy wins on DOI collision
-    assert merged[0]["source"] == "pubmed"
-    assert merged[0]["abstract"] == "pubmed abstract"
+    # combined label, ordered by source_order (pubmed first)
+    assert merged[0]["source"] == "pubmed+crossref"
+    # pubmed (higher priority) had no abstract/venue -> backfilled from crossref
+    assert merged[0]["abstract"] == "crossref abstract"
+    assert merged[0]["venue"] == "Crossref Venue"
+    # title/year came from pubmed (present in both, pubmed wins as higher priority)
+    assert merged[0]["title"] == "Deep Learning for X"
+    assert merged[0]["year"] == 2021
     assert totals == {"pubmed": 1, "crossref": 1}
 
 
@@ -54,7 +67,7 @@ def test_dedupe_by_doi_case_insensitive():
     merged, totals = merge.dedupe_and_merge(results_by_source, ["arxiv", "crossref"])
 
     assert len(merged) == 1
-    assert merged[0]["source"] == "arxiv"
+    assert merged[0]["source"] == "arxiv+crossref"
     assert totals == {"arxiv": 1, "crossref": 1}
 
 
@@ -66,8 +79,42 @@ def test_dedupe_by_normalized_title_and_year_when_no_doi():
     merged, totals = merge.dedupe_and_merge(results_by_source, ["arxiv", "semanticscholar"])
 
     assert len(merged) == 1
-    assert merged[0]["source"] == "arxiv"
+    # non-DOI dedup collision across two sources -> combined label too
+    assert merged[0]["source"] == "arxiv+semanticscholar"
     assert totals == {"arxiv": 1, "semanticscholar": 1}
+
+
+def test_dedupe_by_normalized_title_and_year_backfills_missing_fields():
+    """Same collision as above but with the higher-priority (arxiv) record
+    missing its venue/abstract -- must be backfilled from semanticscholar."""
+    arxiv_paper = _paper("1706.03762", "arxiv", "Attention Is All You Need", 2017, doi=None)
+    arxiv_paper["venue"] = ""
+    s2_paper = _paper("s2id1", "semanticscholar", "Attention is all you need!", 2017, doi=None, abstract="s2 abstract")
+    s2_paper["venue"] = "NeurIPS"
+    results_by_source = {
+        "arxiv": [arxiv_paper],
+        "semanticscholar": [s2_paper],
+    }
+    merged, totals = merge.dedupe_and_merge(results_by_source, ["arxiv", "semanticscholar"])
+
+    assert len(merged) == 1
+    assert merged[0]["source"] == "arxiv+semanticscholar"
+    assert merged[0]["venue"] == "NeurIPS"
+    assert merged[0]["abstract"] == "s2 abstract"
+    # title stays arxiv's own (higher priority, non-empty)
+    assert merged[0]["title"] == "Attention Is All You Need"
+    assert totals == {"arxiv": 1, "semanticscholar": 1}
+
+
+def test_single_source_hit_source_label_unchanged():
+    results_by_source = {
+        "arxiv": [_paper("1", "arxiv", "Solo Paper", 2020)],
+    }
+    merged, totals = merge.dedupe_and_merge(results_by_source, ["arxiv", "crossref"])
+
+    assert len(merged) == 1
+    assert merged[0]["source"] == "arxiv"
+    assert totals == {"arxiv": 1, "crossref": 0}
 
 
 def test_no_dedupe_when_titles_differ():
