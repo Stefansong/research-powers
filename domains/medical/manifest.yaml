@@ -1,0 +1,6 @@
+id: medical
+name: 医学研究 / Medical Research
+literature_sources: [pubmed, crossref, semanticscholar]
+venue_types: [journal]
+ethics_level: strict
+default_standards_index: reporting-standards/standards-index.yaml
