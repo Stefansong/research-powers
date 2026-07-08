@@ -4,7 +4,7 @@
 
 gate_1:
   name: 报告规范合规
-  via: "按 Domain Routing 从激活领域包的 reporting-standards/standards-index.yaml 匹配（调用 reporting-standards skill 执行细节检查）"
+  via: "按 Domain Routing 从激活领域包的 ${CLAUDE_PLUGIN_ROOT}/domains/<d>/reporting-standards/standards-index.yaml 匹配（调用 reporting-standards skill 执行细节检查）"
   steps:
     - 确定研究类型 → 选择对应规范
     - "逐条检查（✅ / ⚠️ / ❌）"
@@ -78,7 +78,7 @@ gate_4:
 
 gate_5:
   name: 伦理与合规
-  via: "按 Domain Routing 从激活领域包的 ethics.yaml 核对（调用 research-ethics skill 执行细节检查）"
+  via: "按 Domain Routing 从激活领域包的 ${CLAUDE_PLUGIN_ROOT}/domains/<d>/ethics.yaml 核对（调用 research-ethics skill 执行细节检查）"
   items:
     - 伦理审查批准号已写入 Methods
     - 知情同意声明或豁免说明

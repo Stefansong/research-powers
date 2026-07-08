@@ -54,7 +54,7 @@ figsize = journal_figsize(journal='nature', n_panels=1)
 
 `pub_style.py` 提供：`setup`（全局 rcParams + 配色 + 宽度）、`save_figure`（多格式导出）、`add_significance`（显著性桥标注）、`journal_figsize`（按期刊/会议（venue）/面板数定尺寸）、`COLORS`（各期刊/会议配色预设）、`COLORBLIND_SAFE`（Okabe-Ito 色盲友好调色板）。
 
-## Journal Requirements
+## Venue Requirements（期刊/会议要求）
 
 完整的格式 / 分辨率 / 字体 / 栏宽 / 颜色规范见 `${CLAUDE_PLUGIN_ROOT}/skills/figure-generation/references/figure-specs.yaml`（TIFF 首选，≥300 DPI、线条图≥600 DPI，Arial/Helvetica ≥6pt，单栏 85mm / 双栏 170mm，色盲友好）。目标期刊/会议（venue）有特殊要求时以其 "Instructions for Authors" 为准。
 

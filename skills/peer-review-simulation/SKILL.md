@@ -68,7 +68,7 @@ description: Use when simulating peer review to identify problems before submiss
 
 **不是简单取平均分。** 模拟真实编辑行为：
 
-1. **综合 4 位 Reviewer 意见**，识别共识和分歧
+1. **综合全部 Reviewer（4 位，ai-cs 域为 5 位）意见**，识别共识和分歧
 2. **加权 Devil's Advocate**：如果 R4 发现 Critical 问题，即使其他 3 位评分高，也应降级决策
 3. **给出 Editor's Recommendation**（不等于平均分）：
    - 如果所有 Reviewer 无 Critical → 按平均分决策
@@ -76,7 +76,7 @@ description: Use when simulating peer review to identify problems before submiss
    - 如果 ≥2 位 Reviewer 建议 Reject → Reject，无论平均分
 4. **预测审稿轮次**：
    - Accept / Minor → "1 轮，2 位 Reviewer 复审"
-   - Major → "1-2 轮 Major Revision，原 4 位 Reviewer 复审"
+   - Major → "1-2 轮 Major Revision，原全部 Reviewer 复审"
    - Reject → "Desk reject 或 2-3 位 Reviewer 直接拒稿"
 
 ### Step 3b: 期刊/会议（venue）校准（如已指定目标 venue）

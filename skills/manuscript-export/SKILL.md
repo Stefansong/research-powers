@@ -12,7 +12,7 @@ description: Use when exporting manuscript markdown into venue-formatted .docx f
 ## When to Use
 
 - 论文各章节写好后需要导出 .docx 投稿
-- 需要重新排版为另一个期刊的格式
+- 需要重新排版为另一个期刊/会议（venue）的格式
 - 需要生成 Supplementary Materials .docx
 - 用户说"帮我排版"、"导出 Word"
 
@@ -77,14 +77,14 @@ description: Use when exporting manuscript markdown into venue-formatted .docx f
 python3 ${CLAUDE_PLUGIN_ROOT}/skills/manuscript-export/scripts/export_docx.py \
   --manuscript-dir ./manuscript \
   --journal <journal-id> \
-  --yaml ${CLAUDE_PLUGIN_ROOT}/domains/<domain>/venue-templates.yaml \
+  --yaml ${CLAUDE_PLUGIN_ROOT}/domains/<d>/venue-templates.yaml \
   --output manuscript/manuscript.docx \
   --report export-report.md
 ```
 
 脚本自动完成：
-- 按期刊家族（Nature / Lancet / JAMA / IEEE / 标准 IMRaD）设置字体、字号、行距、页边距
-- 按期刊要求排列章节顺序（见下表）
+- 按期刊/会议（venue）家族（Nature / Lancet / JAMA / IEEE / 标准 IMRaD）设置字体、字号、行距、页边距
+- 按期刊/会议（venue）要求排列章节顺序（见下表）
 - Markdown → docx 元素转换（见转换规则表）
 - 表格格式化（表头加粗 + 灰底）、Nature/Lancet/JAMA 特殊要素
 - 统计字数 / 参考文献 / 表格、Placeholder 检测、生成导出报告
@@ -174,7 +174,7 @@ python3 ${CLAUDE_PLUGIN_ROOT}/skills/manuscript-export/scripts/export_docx.py \
 | `manuscript/title-page.docx` | 标题页（部分期刊/会议要求单独上传） |
 | `export-report.md` | 导出质量报告 |
 
-## Journal Family Quick Reference
+## Venue Family Quick Reference（格式家族速查）
 
 | 家族 | 字体 | 行距 | 章节顺序 | 特殊要求 |
 |------|------|------|---------|---------|
