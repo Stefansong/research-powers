@@ -78,7 +78,7 @@ templates:
     type: journal
     field: physics
     word_limit: "3,750-word limit for the Letter body (abstract + main text + figure captions + references combined), compiling to ≤4 typeset two-column pages; up to 2 additional End Matter pages allowed beyond the 4-page limit"
-    abstract: "brief; counted within the 3,750-word total rather than separately capped"
+    abstract: "≤600 characters (not words) — a separate hard cap, not counted within the 3,750-word body limit; self-contained, no citations or footnotes; verify current APS 'Length Guide for Physical Review Article Types' guidance"
     references: "counted within the 3,750-word/4-page limit; no separate numeric cap"
     sections: [abstract, introduction, methods, results, discussion, end-matter, references]
     notes: "REVTeX two-column APS template mandatory; a ~100-word justification of significance/general interest required at submission; End Matter is published but sits after the main Letter and does not count against the 4-page body limit; verify current APS 'Length Guide for Physical Review Article Types' (journals.aps.org/authors/length-guide) — this fact was directly WebSearch-verified July 2026 against APS guidance"
