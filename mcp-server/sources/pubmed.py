@@ -20,12 +20,18 @@ callers issuing back-to-back search()/fetch() calls should throttle.
 Error handling (spec §4.4): esearch can report success (HTTP 200) while the
 payload itself signals a problem, and nature-skills' failure mode was to let
 that collapse into a silent empty list, indistinguishable from a genuine
-zero-hit search. We treat two cases as real errors, raised as PubMedError
-rather than swallowed:
-  - an explicit ``<ERROR>``/``<ErrorList>`` element in the esearch response
-    (e.g. malformed query, bad db name);
-  - ``Count`` > 0 but no PMIDs were resolvable from ``<IdList>`` (an
-    anomalous response, not a real zero-hit result).
+zero-hit search. We distinguish two kinds of error signal:
+  - an explicit ``<ERROR>`` element (e.g. malformed query, bad db name) is
+    always fatal -- it means the request itself failed, regardless of what
+    Count/IdList say;
+  - an ``<ErrorList>`` (``PhraseNotFound``, ``FieldNotFound``, etc.) is only
+    *advisory*. NCBI routinely attaches one alongside a valid non-zero
+    Count/IdList -- e.g. an OR/field-tag query where one sub-term doesn't
+    resolve but others do. It is only surfaced as a real error when it
+    co-occurs with no usable PMIDs; when Count>0 and IdList has PMIDs, the
+    ErrorList is ignored and the real results are returned.
+  - separately, ``Count`` > 0 but no PMIDs were resolvable from ``<IdList>``
+    (an anomalous response, not a real zero-hit result) is always fatal.
 A genuine ``Count == 0`` with an empty (or absent) ``<IdList>`` is a real,
 valid empty result and returns ``[]``.
 """
@@ -42,8 +48,9 @@ MAX_LIMIT = 100
 class PubMedError(Exception):
     """Raised when PubMed's E-utilities report an error or an anomaly.
 
-    Covers both explicit ``<ERROR>``/``<ErrorList>`` payloads and the
-    "Count>0 but no PMIDs" anomaly -- see module docstring.
+    Covers explicit ``<ERROR>`` payloads (always fatal), an ``<ErrorList>``
+    that co-occurs with no usable PMIDs, and the "Count>0 but no PMIDs"
+    anomaly -- see module docstring.
     """
 
 
@@ -52,11 +59,26 @@ def _text(el, tag):
     return node.text.strip() if node is not None and node.text else None
 
 
-def _find_error_text(root):
+def _find_fatal_error_text(root):
+    """Return text for an explicit ``<ERROR>`` element, or ``None``.
+
+    This is always fatal, regardless of Count/IdList -- it signals the
+    request itself failed (e.g. bad db name), not a query-term issue.
+    """
     error_el = root.find("ERROR")
     if error_el is not None and error_el.text:
         return error_el.text.strip()
+    return None
 
+
+def _find_advisory_error_text(root):
+    """Return text for an ``<ErrorList>`` element, or ``None``.
+
+    This is advisory only (e.g. ``PhraseNotFound``/``FieldNotFound`` for one
+    sub-term of an OR/field-tag query) -- callers should ignore it whenever
+    usable PMIDs were still resolved, and only surface it when there are
+    none.
+    """
     error_list = root.find("ErrorList")
     if error_list is not None and len(error_list) > 0:
         parts = [
@@ -96,9 +118,9 @@ def search(query, year_from=None, year_to=None, limit=20):
 
     root = ET.fromstring(response.text)
 
-    error_text = _find_error_text(root)
-    if error_text:
-        raise PubMedError(f"PubMed esearch error: {error_text}")
+    fatal_error_text = _find_fatal_error_text(root)
+    if fatal_error_text:
+        raise PubMedError(f"PubMed esearch error: {fatal_error_text}")
 
     count_text = _text(root, "Count")
     count = int(count_text) if count_text and count_text.isdigit() else 0
@@ -108,17 +130,24 @@ def search(query, year_from=None, year_to=None, limit=20):
     if id_list_el is not None:
         pmids = [id_el.text.strip() for id_el in id_list_el.findall("Id") if id_el.text]
 
+    if count > 0 and pmids:
+        # Usable results resolved -- an accompanying ErrorList (e.g.
+        # PhraseNotFound for one sub-term of an OR/field-tag query) is
+        # merely advisory and must not block real results.
+        return fetch(pmids)
+
+    advisory_error_text = _find_advisory_error_text(root)
+    if advisory_error_text:
+        raise PubMedError(f"PubMed esearch error: {advisory_error_text}")
+
     if count == 0:
         return []
 
-    if not pmids:
-        raise PubMedError(
-            f"PubMed esearch reported Count={count} but returned no PMIDs "
-            "(missing/empty IdList) -- treating as an error, not a real "
-            "zero-hit result"
-        )
-
-    return fetch(pmids)
+    raise PubMedError(
+        f"PubMed esearch reported Count={count} but returned no PMIDs "
+        "(missing/empty IdList) -- treating as an error, not a real "
+        "zero-hit result"
+    )
 
 
 def fetch(pmids):

@@ -110,6 +110,38 @@ def test_search_maps_message_items_to_schema():
 
 
 @responses.activate
+def test_abstract_jats_tags_are_stripped():
+    """CrossRef abstracts arrive as raw JATS XML fragments; the returned
+    abstract should be plain-ish text, consistent with the other sources."""
+    responses.add(
+        responses.GET,
+        CROSSREF_URL,
+        json={
+            "message": {
+                "items": [
+                    {
+                        "DOI": "10.1000/jats.doi",
+                        "title": ["JATS abstract paper"],
+                        "abstract": (
+                            "<jats:p>We propose a <jats:italic>deep "
+                            "learning</jats:italic> triage system.</jats:p>"
+                        ),
+                    }
+                ]
+            }
+        },
+        status=200,
+    )
+    results = crossref.search("jats test", limit=5)
+
+    assert len(results) == 1
+    abstract = results[0]["abstract"]
+    assert "<jats:" not in abstract
+    assert "</jats:" not in abstract
+    assert abstract == "We propose a deep learning triage system."
+
+
+@responses.activate
 def test_no_items_returns_empty_list():
     responses.add(
         responses.GET,

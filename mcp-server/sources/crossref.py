@@ -9,9 +9,27 @@ We always send a ``mailto`` param identifying this integration. CrossRef's
 callers -- omitting it (as an anonymous caller) risks being deprioritized or
 throttled under load. This is a documented CrossRef API convention, not
 authentication.
+
+CrossRef abstracts are supplied as raw JATS XML fragments (e.g.
+``<jats:p>...</jats:p>``), unlike the plain-text abstracts from the other
+sources. We strip the JATS tags with a light regex so the returned abstract
+is plain-ish text consistent with arxiv/pubmed -- this is not a full XML
+parse, just tag removal, since JATS abstracts here are simple markup, not
+attacker-controlled documents.
 """
 
+import re
+
 import requests
+
+_JATS_TAG_RE = re.compile(r"</?jats:[a-zA-Z0-9]+[^>]*>")
+
+
+def _strip_jats(text):
+    if not text:
+        return text
+    stripped = _JATS_TAG_RE.sub("", text)
+    return " ".join(stripped.split())
 
 CROSSREF_API_URL = "https://api.crossref.org/works"
 POLITE_MAILTO = "research-powers@users.noreply.github.com"
@@ -57,7 +75,7 @@ def _parse_item(item):
         "year": _parse_year(item),
         "venue": venue,
         "doi": doi,
-        "abstract": item.get("abstract"),
+        "abstract": _strip_jats(item.get("abstract")),
     }
 
 
