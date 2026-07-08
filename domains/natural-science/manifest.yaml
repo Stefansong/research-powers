@@ -1,0 +1,6 @@
+id: natural-science
+name: 自然科学 / Natural Sciences
+literature_sources: [crossref, semanticscholar, arxiv]
+venue_types: [journal]
+ethics_level: standard
+default_standards_index: reporting-standards/standards-index.yaml

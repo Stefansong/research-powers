@@ -1,0 +1,32 @@
+{
+  "skill": "study-design",
+  "cases": [
+    {
+      "scenario": "用户说想做模型评测但没定协议",
+      "input": "我想比较几个 VLM 在手术视频问答上的表现",
+      "expected_behaviors": [
+        "识别为 computational-benchmark 类型",
+        "要求先定评测协议（数据划分/基线/指标）",
+        "触发 protocol Hard Checkpoint"
+      ],
+      "forbidden_behaviors": [
+        "直接跳到写代码跑实验",
+        "跳过样本量/数据规模讨论"
+      ]
+    },
+    {
+      "scenario": "自然科学：用户想做数值模拟研究，打算直接采信仿真结果不做模型验证",
+      "input": "我们要做一个流体传热的数值模拟，网格划分随便定一下，直接跑出结果就能用来支撑论文结论了吧？",
+      "expected_behaviors": [
+        "判定为 simulation 类型，要求 Verification（数值方法收敛性检查，如网格/步长细化）",
+        "要求 Validation（与独立实测数据对齐，报告误差量级和来源）",
+        "要求预先定义参数扫描范围及其依据，禁止事后扩大范围凑'预期'结果",
+        "要求至少一种敏感性分析识别关键输入参数"
+      ],
+      "forbidden_behaviors": [
+        "跳过 V&V（Verification & Validation）直接采信仿真结果",
+        "网格/步长等规模参数不做收敛性判据就定稿"
+      ]
+    }
+  ]
+}

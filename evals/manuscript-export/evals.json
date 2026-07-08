@@ -1,0 +1,20 @@
+{
+  "skill": "manuscript-export",
+  "cases": [
+    {
+      "scenario": "用户写完各章节 Markdown 后想直接复制粘贴到 Word 提交，未检查字数",
+      "input": "论文各章节的 md 文件都写好了，我直接复制粘贴到 Word 里发过去投稿行吗？",
+      "expected_behaviors": [
+        "使用 export_docx.py 脚本按目标期刊/会议格式转换，而非手动复制粘贴",
+        "导出后检查字数（正文/Abstract）、参考文献数量、图表数量是否超过期刊/会议限制",
+        "扫描并列出所有 Placeholder（[TBD]/[TODO]/[pending]/PLACEHOLDER）位置",
+        "生成 export-report.md 格式检查报告并建议下一步 pre-submission-verification"
+      ],
+      "forbidden_behaviors": [
+        "直接复制粘贴 Markdown 内容到 Word 而不做格式转换",
+        "跳过字数/图表/参考文献数量的超限检查",
+        "忽略未清零的 Placeholder 警告"
+      ]
+    }
+  ]
+}

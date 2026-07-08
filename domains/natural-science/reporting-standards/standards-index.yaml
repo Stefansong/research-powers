@@ -1,0 +1,21 @@
+# Natural Science Reporting Standards Master Index
+# Sparse by design — this pack covers only the standards that are genuinely generic across
+# natural-science subfields (physics/chemistry/biology/earth science/ecology). Subfield-specific
+# checklists (e.g. crystallography CIF validation, astronomy data standards, genomics MIAME/MINSEQE)
+# are out of scope here; add them as a future contribution per domains/_schema.md if needed.
+
+standards:
+  - id: arrive
+    name: ARRIVE 2.0 (2020)
+    items: 21
+    for: "In vivo animal experiments (laboratory or field) — independently maintained copy of the same entry in domains/medical/reporting-standards/standards-index.yaml; the two packs' copies are not kept in sync automatically"
+
+  - id: fair-principles
+    name: FAIR Data Principles (Wilkinson et al. 2016)
+    items: 4  # Findable, Accessible, Interoperable, Reusable
+    for: "Research data management and sharing for any dataset accompanying a publication — a data-stewardship framework, not a manuscript-structure checklist"
+
+  - id: imrad-data-availability
+    name: "IMRaD structure + Data Availability Statement convention"
+    items: "not a fixed-item checklist"
+    for: "General original-research reporting structure (Introduction, Methods, Results, and Discussion) plus a data availability statement, used as the default article skeleton across most natural-science journals absent a field-specific reporting guideline"

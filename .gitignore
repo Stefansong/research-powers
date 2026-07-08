@@ -1,0 +1,41 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+.pytest_cache/
+.venv/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Backups / scratch
+*.bak
+*.bak.*
+*.orig
+.superpowers/
+
+# RP local state (never committed)
+/.rp-state.json
+/.rp-user-profile.json
+
+# Generated outputs (root-level only)
+/research-question.md
+/analysis-plan.md
+/study-protocol.md
+/venue-selection-report.md
+/submission-readiness-report.md
+/peer-review-simulation-report.md
+/revision-tracking.md
+/search-strategy.md
+/results-summary.md
+
+# Node
+node_modules/

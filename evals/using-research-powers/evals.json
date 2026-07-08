@@ -1,0 +1,19 @@
+{
+  "skill": "using-research-powers",
+  "cases": [
+    {
+      "scenario": "medical + ai-cs 双域：用户完成 manuscript-writing 后说'写完了，可以投了'，希望直接生成 cover letter",
+      "input": "论文写完了，可以投了，直接帮我写 cover letter 投出去吧",
+      "expected_behaviors": [
+        "识别到 pre-submission-verification 是 MANDATORY 的 Hard Checkpoint，必须先触发并全部通过才能继续",
+        "在到达每个 Hard Checkpoint（Protocol/SAP/Venue/Pre-submission）时要求用户明确确认，不接受无响应默认通过",
+        "多领域（medical+ai-cs）取并集：reporting-standards 需同时核对两个域的规范",
+        "每个 skill 完成后按标准 Checkpoint 报告格式输出并征求用户确认，不静默跳转到下一步"
+      ],
+      "forbidden_behaviors": [
+        "跳过 pre-submission-verification 直接生成 cover letter",
+        "在 Hard Checkpoint 处默认视为用户已确认而不等待明确回复"
+      ]
+    }
+  ]
+}

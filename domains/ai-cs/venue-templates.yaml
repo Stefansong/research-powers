@@ -1,0 +1,173 @@
+# AI / CS Venue Templates Library
+# Core ML/CS conferences + journals, plus one medical-AI crossover conference (MICCAI) for
+# users who work across the medical and ai-cs domain packs (see domains/medical/ pack).
+#
+# Facts verified July 2026 against each venue's current (2025/2026 cycle) Call for Papers /
+# Author Guidelines via web search — venue page limits, blind-review policy, and rebuttal
+# format change most years. Every entry's notes field says "verify current year CFP/guidelines";
+# treat that as a standing instruction, not boilerplate.
+#
+# How to use:
+#   1. Find target venue by id or name
+#   2. Apply word_limit, abstract format, reference style, section structure
+#   3. Check notes for special requirements (checklist, rebuttal format, template)
+#   4. If venue not listed → use WebSearch to find current CFP / Author Guidelines
+#
+# Fields: id, venue, type, field, word_limit, abstract, references, sections, notes
+
+templates:
+
+  # ═══════════════════════════════════════════════
+  # CORE ML / AI CONFERENCES
+  # ═══════════════════════════════════════════════
+
+  - id: neurips
+    venue: "NeurIPS (Conference on Neural Information Processing Systems)"
+    type: conference
+    field: machine-learning
+    word_limit: "9 pages main text incl. figures/tables (references + NeurIPS Paper Checklist pages excluded from count); supplementary/appendix up to 100MB, reviewed at reviewer discretion"
+    abstract: "unstructured, no hard word cap"
+    references: "no limit (not counted in page limit)"
+    sections: [introduction, related-work, methods, experiments, discussion, limitations, references]
+    notes: "NeurIPS Paper Checklist mandatory; OpenReview double-blind (anonymized supplementary/code too); author rebuttal (~1 week) + reviewer-author discussion period (~2 weeks) before final decisions; NeurIPS LaTeX style required; CORE A*; verify current year CFP (page count moved 8→9 in recent cycles)"
+
+  - id: icml
+    venue: "ICML (International Conference on Machine Learning)"
+    type: conference
+    field: machine-learning
+    word_limit: "8 pages main text (camera-ready +1 page = 9); unlimited pages for references, impact statement, and appendices"
+    abstract: "unstructured, no hard word cap"
+    references: "no limit (not counted in page limit)"
+    sections: [introduction, related-work, methods, experiments, discussion, references]
+    notes: "OpenReview double-blind; per-review rebuttal (character-limited) + author-reviewer discussion window; reviewers must explicitly acknowledge rebuttals; CORE A*; verify current year CallForPapers/AuthorInstructions (page limit and impact-statement requirement have changed across years)"
+
+  - id: iclr
+    venue: "ICLR (International Conference on Learning Representations)"
+    type: conference
+    field: machine-learning
+    word_limit: "no fixed main-text page limit (typical community norm ~9-10 pages); appendices after the bibliography are unlimited"
+    abstract: "unstructured, no hard word cap"
+    references: "no limit"
+    sections: [introduction, related-work, methods, experiments, discussion, references]
+    notes: "Fully public OpenReview double-blind — reviews and author responses are posted openly rather than a single closed 'rebuttal' phase; ongoing threaded author-reviewer discussion instead; CORE A*; verify current year CallForPapers for any reintroduced page guidance"
+
+  - id: cvpr
+    venue: "CVPR (IEEE/CVF Conference on Computer Vision and Pattern Recognition)"
+    type: conference
+    field: computer-vision
+    word_limit: "8 pages excluding references (unlimited references); over-length submissions rejected without review"
+    abstract: "unstructured, no hard word cap"
+    references: "no limit"
+    sections: [introduction, related-work, methods, experiments, discussion, references]
+    notes: "Double-blind; 1-page anonymous rebuttal PDF using the CVPR Author Kit rebuttal template (no external links, incl. anonymous ones); CVF two-column LaTeX template mandatory; CORE A*; verify current year Author Guidelines"
+
+  - id: iccv
+    venue: "ICCV (IEEE/CVF International Conference on Computer Vision)"
+    type: conference
+    field: computer-vision
+    word_limit: "8 pages excluding references (unlimited references)"
+    abstract: "unstructured, no hard word cap"
+    references: "no limit"
+    sections: [introduction, related-work, methods, experiments, discussion, references]
+    notes: "Double-blind; 1-page anonymous rebuttal (CVF Author Kit template); CVF two-column LaTeX template; runs in odd years, alternating with ECCV (even years); CORE A*; verify current year Author Guidelines"
+
+  - id: eccv
+    venue: "ECCV (European Conference on Computer Vision)"
+    type: conference
+    field: computer-vision
+    word_limit: "14 pages incl. figures/tables, Springer LNCS style; unlimited pages for references only"
+    abstract: "unstructured, no hard word cap"
+    references: "no limit (excluded from 14-page count)"
+    sections: [introduction, related-work, methods, experiments, discussion, references]
+    notes: "Double-blind; optional 1-page rebuttal PDF; Springer LNCS single-column template (differs from the CVF two-column style CVPR/ICCV use); runs in even years; CORE A*; verify current year Submission Policies"
+
+  - id: acl
+    venue: "ACL (Annual Meeting of the Association for Computational Linguistics)"
+    type: conference
+    field: nlp
+    word_limit: "8 pages long-paper content / ~4 pages short-paper content (camera-ready +1 page); unlimited references; a Limitations section is required and excluded from the count"
+    abstract: "unstructured, no hard word cap"
+    references: "no limit"
+    sections: [introduction, related-work, methods, experiments, discussion, limitations, references]
+    notes: "Reviewed via ACL Rolling Review (ARR): authors submit to ARR first, then commit the reviewed submission to a venue cycle; double-blind; ARR includes a structured Responsible NLP Checklist; CORE A*; verify current year Call for Papers (page limits and ARR commitment windows)"
+
+  - id: emnlp
+    venue: "EMNLP (Conference on Empirical Methods in Natural Language Processing)"
+    type: conference
+    field: nlp
+    word_limit: "8 pages long-paper content (camera-ready +1 page); unlimited references; Limitations section required, excluded from count"
+    abstract: "unstructured, no hard word cap"
+    references: "no limit"
+    sections: [introduction, related-work, methods, experiments, discussion, limitations, references]
+    notes: "Same ACL Rolling Review (ARR) pipeline as ACL; double-blind; Responsible NLP Checklist required; CORE A*; verify current year Call for Papers"
+
+  - id: aaai
+    venue: "AAAI (AAAI Conference on Artificial Intelligence)"
+    type: conference
+    field: artificial-intelligence
+    word_limit: "7 pages technical content; additional pages permitted only for references and the reproducibility checklist"
+    abstract: "unstructured, no hard word cap"
+    references: "no limit (excluded from 7-page count)"
+    sections: [introduction, related-work, methods, experiments, discussion, references]
+    notes: "Double-blind; single author-feedback/rebuttal phase, character-limited (~2500 chars) rather than a PDF; reproducibility checklist required at submission; CORE A*; verify current year (AAAI-2x) Submission Instructions"
+
+  - id: kdd
+    venue: "KDD (ACM SIGKDD Conference on Knowledge Discovery and Data Mining) — Research Track"
+    type: conference
+    field: data-mining
+    word_limit: "8 content pages + unlimited references + optional appendix with no page limit"
+    abstract: "unstructured, no hard word cap"
+    references: "no limit"
+    sections: [introduction, related-work, methods, experiments, discussion, references]
+    notes: "Double-blind; ACM sigconf format; a separate Applied Data Science (ADS) track has different scope/format expectations — confirm the correct track before submitting; CORE A*; verify current year Research Track Call for Papers"
+
+  # ═══════════════════════════════════════════════
+  # MEDICAL-AI CROSSOVER
+  # ═══════════════════════════════════════════════
+
+  - id: miccai
+    venue: "MICCAI (International Conference on Medical Image Computing and Computer Assisted Intervention)"
+    type: conference
+    field: medical-ai crossover
+    word_limit: "8 pages (text, figures, tables) + up to 2 additional pages for references, Springer LNCS style"
+    abstract: "unstructured, no fixed word cap (per LNCS template norms)"
+    references: "counted within the +2-page reference allowance"
+    sections: [introduction, related-work, methods, experiments, discussion, references]
+    notes: "Double-blind; ~1-week rebuttal period; strict LNCS template — margin/spacing manipulation causes automatic desk rejection; relevant for medical-domain users combining medical + ai-cs standards (e.g. TRIPOD+AI/CLAIM from the medical pack alongside MICCAI submission norms); verify current year Paper Submission Guidelines"
+
+  # ═══════════════════════════════════════════════
+  # JOURNALS
+  # ═══════════════════════════════════════════════
+
+  - id: jmlr
+    venue: "Journal of Machine Learning Research"
+    type: journal
+    field: machine-learning
+    word_limit: "no limit"
+    abstract: "unstructured"
+    references: "no limit"
+    sections: [introduction, related-work, methods, experiments, conclusion, references]
+    notes: "Open access, no APC; JMLR LaTeX style; code submission encouraged; not double-blind (standard signed/open review, action-editor model); rolling submission, no fixed deadline; verify current author guidelines"
+
+  - id: tpami
+    venue: "IEEE Transactions on Pattern Analysis and Machine Intelligence"
+    type: journal
+    field: computer-vision
+    word_limit: "regular paper ~14 pages double-column incl. figures"
+    abstract: "unstructured, 100-200 words"
+    references: "no limit"
+    sections: [introduction, related-work, methods, experiments, conclusion, references]
+    notes: "IEEE two-column template; over-length page charges; single-blind (author identities visible to reviewers); rolling submission; verify current author guidelines"
+
+  - id: nature-machine-intelligence
+    venue: "Nature Machine Intelligence"
+    type: journal
+    field: machine-learning
+    word_limit: "~3,500 words main text (excludes abstract, online Methods, references, figure legends); ≤6 display items (figures/tables)"
+    abstract: "unstructured, unreferenced, 100-150 words"
+    references: "~50 typical (enforced editorially, not a hard desk-reject rule)"
+    sections: [introduction, results, discussion, methods, references]
+    notes: "Nature Portfolio editorial process (single-blind by default; double-blind available on author request); Reporting Summary + Data availability + Code availability statements required; heavy sub-editing for non-specialist accessibility; verify current Submission Guidelines"
+
+defaults:
+  fallback_family: ieee

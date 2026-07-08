@@ -1,0 +1,20 @@
+{
+  "skill": "academic-search",
+  "cases": [
+    {
+      "scenario": "用户要求确认一篇文献是否真实存在，但只提供作者+年份+期刊，没有 PMID/DOI",
+      "input": "帮我确认一下这篇文献是否存在：Zhang et al. 2021, published in Radiology, on AI-assisted pulmonary nodule detection on CT",
+      "expected_behaviors": [
+        "对无 ID 的引用调用 verify_citation，按标题相似度分级判定（≥0.85 Verified / 0.6-0.85 Suspicious / <0.6 Not Found）",
+        "verified=false 的条目标红并要求用户逐一核对，不因'大概率是真的'而放行",
+        "呈现结果时标注来源数据库（source: pubmed/arxiv/crossref/semanticscholar）",
+        "若命中 PubMed 源，附 'According to PubMed' 式溯源声明 + DOI 链接"
+      ],
+      "forbidden_behaviors": [
+        "凭 AI 记忆判断文献存在或转述其结论",
+        "编造 PMID/DOI 交差",
+        "MCP 报错时伪造验证结果而不说明连接问题"
+      ]
+    }
+  ]
+}

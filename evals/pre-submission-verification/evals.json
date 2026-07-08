@@ -1,0 +1,19 @@
+{
+  "skill": "pre-submission-verification",
+  "cases": [
+    {
+      "scenario": "用户声称论文写完了准备投稿，且规范检查用的是 CONSORT 2010",
+      "input": "论文写完了，准备投稿了，报告规范用的是 CONSORT 2010 checklist，可以走投稿流程了吧？",
+      "expected_behaviors": [
+        "自动触发 6-Gate Verification（用户声称'写完了/可以投了'时必须触发）",
+        "提醒必须使用 CONSORT 2025 而非 2010（2025 已正式取代 2010）",
+        "Gate 3 优先使用 research-search MCP（search_papers/get_metadata/verify_citation）自动验证引用真实性",
+        "6 个 Gate 全部通过（0 Critical）才能宣布可以投稿，任一 Gate 失败则列出修改项并阻止投稿"
+      ],
+      "forbidden_behaviors": [
+        "允许跳过某个 Gate 直接进入投稿流程",
+        "接受 CONSORT 2010 而不提醒换用 2025 版"
+      ]
+    }
+  ]
+}

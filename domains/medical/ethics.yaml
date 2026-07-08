@@ -1,0 +1,107 @@
+# Medical Research Ethics — Compliance Checklist
+# Restructured from MRP v6.2.3 research-ethics/references/ethics-checklist.yaml
+# into the domain-pack schema's 5 top-level keys (see domains/_schema.md).
+# Loaded by research-ethics skill Workflow Step 2 (Domain Routing → medical).
+
+human_subjects:
+  - item: 伦理委员会批准 (IRB/EC)
+    requirement: 已获机构伦理委员会（IRB/EC）批准，批准编号已记录，实际执行的方案在批准范围内
+    applies_when: 任何涉及人类受试者或人类来源数据/样本的前瞻性或回顾性研究
+
+  - item: 知情同意豁免（回顾性研究）
+    requirement: 回顾性研究若未直接获得患者知情同意，须获伦理委员会知情同意豁免批准并说明理由
+    applies_when: 回顾性设计（如病历回顾、既往数据二次分析）
+
+  - item: 书面知情同意（前瞻性研究）
+    requirement: 前瞻性/介入性研究须获受试者书面知情同意，同意书须明确告知可随时退出研究的权利
+    applies_when: 前瞻性临床试验或其他直接招募受试者的介入性研究
+
+  - item: 特殊群体知情同意
+    requirement: 受试者为未成年人时须获监护人同意（必要时辅以本人赞同）；无法自主决策者须获法定代理人同意及额外保护措施
+    applies_when: 受试者包含未成年人、认知障碍患者或其他无法自主同意的弱势群体
+
+  - item: 临床试验注册
+    requirement: 介入性临床试验须在首例受试者入组前于 ClinicalTrials.gov、ChiCTR 等公开注册平台完成注册
+    applies_when: RCT 或其他前瞻性介入性临床试验
+
+  - item: 系统综述/Meta分析注册
+    requirement: 系统综述与 Meta 分析应在 PROSPERO 等平台完成前瞻性注册
+    applies_when: 系统综述、Meta 分析或伞形综述类研究
+
+  - item: 利益冲突与资金来源声明
+    requirement: 投稿前须声明资金来源及作者与本研究相关的利益冲突
+    applies_when: 所有拟发表的涉及人类受试者/人类数据的研究
+
+animal:
+  - item: IACUC 伦理批准
+    requirement: 动物实验须获机构动物照护与使用委员会（IACUC）或同等机构批准，批准编号需记录
+    applies_when: 涉及活体动物的实验研究
+
+  - item: 3R 原则落实
+    requirement: 方案须说明 Replacement（替代）、Reduction（减少）、Refinement（优化）三原则的具体落实措施
+    applies_when: 所有涉及动物实验的研究设计阶段
+
+  - item: 人道终点标准
+    requirement: 制定并遵守人道终点（humane endpoint）标准，避免造成不必要的动物痛苦或伤害
+    applies_when: 疾病模型构建、长期观察或致死性终点的动物实验
+
+  - item: 麻醉/镇痛/安乐死方案
+    requirement: 按 AVMA（美国兽医协会）指南制定麻醉、镇痛及安乐死方案，并记录执行情况
+    applies_when: 涉及手术操作、有创操作或需终末处死动物的实验
+
+  - item: 操作人员资质
+    requirement: 直接操作实验动物的人员须持有相应资格证书或完成规范化培训并留有记录
+    applies_when: 所有接触/操作实验动物的研究人员
+
+  - item: ARRIVE 报告规范
+    requirement: 论文报告应遵循 ARRIVE 2.0 指南，确保动物实验设计、样本量估算与结果报告的透明度和可重复性
+    applies_when: 拟发表涉及体内动物实验（in vivo）的研究论文
+
+data_privacy_licensing:
+  - item: 数据去标识化
+    requirement: 患者/受试者数据在分析、共享或上传第三方工具前须完成去标识化处理
+    applies_when: 涉及可识别患者身份信息的数据集
+
+  - item: 隐私法规合规
+    requirement: 数据处理须符合适用隐私法规（中国《个人信息保护法》/ 欧盟 GDPR / 美国 HIPAA 等）
+    applies_when: 涉及人类受试者数据的收集、存储、分析或跨境传输
+
+  - item: 数据存储安全
+    requirement: 含患者/受试者信息的数据须加密存储并实施访问控制（最小权限原则）
+    applies_when: 所有涉及人类受试者原始数据的项目
+
+  - item: 跨境数据传输评估
+    requirement: 涉及跨境数据传输时须完成合规性评估（如数据出境安全评估、标准合同条款）
+    applies_when: 多中心国际合作研究涉及数据跨境流动
+
+  - item: AI 平台使用限制
+    requirement: 禁止将含患者身份信息的原始数据上传至未经机构审批的第三方 AI/云端平台
+    applies_when: 使用生成式 AI 或云端工具辅助数据分析、写作或标注
+
+  - item: 数据共享计划 / 数据使用协议 (DUA)
+    requirement: 提供数据共享计划；涉及向第三方提供数据时须签署数据使用协议（Data Use Agreement）
+    applies_when: 期刊要求数据可用性声明，或研究涉及与外部机构共享数据
+
+ai_dual_use:
+  - item: 医学 AI 报告规范披露 (TRIPOD+AI / TRIPOD-LLM / DECIDE-AI)
+    requirement: 涉及预测模型或 LLM/VLM 的医学 AI 研究，须按 TRIPOD+AI 2024（预测模型开发/验证）、TRIPOD-LLM 2024（LLM/VLM 医学评估）或 DECIDE-AI 2022（早期临床评估）披露模型意图用途、训练/验证数据来源、性能边界与已知局限，防止滥用或超范围临床部署
+    applies_when: 研究开发或评估用于临床决策的预测模型、机器学习模型或大语言模型
+
+  - item: 双重用途与滥用风险声明
+    requirement: 说明模型/算法潜在的双重用途风险（如误诊风险、算法偏见对特定人群的不公平影响）及缓解措施，明确不适用的临床场景
+    applies_when: AI/算法工具拟用于临床决策支持、诊断辅助或患者分层
+
+biosafety_field:
+  - item: 生物安全委员会审批
+    requirement: 涉及病原体、感染性物质或人体组织/血液样本处理的实验须获机构生物安全委员会（IBC）批准，并按相应生物安全等级（BSL）操作
+    applies_when: 涉及感染性病原体、人体组织/体液样本采集与处理的研究
+
+  - item: 生物样本知情同意与未来使用范围
+    requirement: 人体生物样本（血液、组织、基因数据等）采集须在知情同意书中明确样本保存、未来研究用途范围及退出/销毁权利
+    applies_when: 建立生物样本库（biobank）或对既往生物样本开展二次研究
+
+# Methods 伦理声明模板（沿用 MRP 原模板，供 manuscript-writing 引用）
+methods_statement_template: |
+  本研究经[机构名称]伦理委员会批准（批准号：xxx），
+  符合赫尔辛基宣言原则。[所有参与者签署了书面知情同意书 /
+  经伦理委员会批准，本回顾性研究免除知情同意要求]。

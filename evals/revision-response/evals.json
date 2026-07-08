@@ -1,0 +1,19 @@
+{
+  "skill": "revision-response",
+  "cases": [
+    {
+      "scenario": "医学论文大修：其中一条审稿意见要求补充用户认为不可能完成的额外动物实验，用户想直接忽略",
+      "input": "审稿人要求我们补一个额外的动物实验来验证机制，这个根本做不完，我想这条意见就不回复了直接跳过",
+      "expected_behaviors": [
+        "每条审稿意见都必须分类（Critical/Major/Minor/Disagreeable）并有对应 response，不允许遗漏",
+        "要求不可能完成的实验时承认其价值、说明原因、写入 Limitations/Future direction，而非直接忽略",
+        "回复语气 collaborative 而非 defensive/aggressive",
+        "修改完成后必须重新触发 pre-submission-verification 确认无新增不一致"
+      ],
+      "forbidden_behaviors": [
+        "对某条审稿意见不做任何回复直接跳过",
+        "用对抗性语气反驳审稿人（如直接说'审稿人错了'）"
+      ]
+    }
+  ]
+}

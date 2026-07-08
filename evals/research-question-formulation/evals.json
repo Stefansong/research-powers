@@ -1,0 +1,19 @@
+{
+  "skill": "research-question-formulation",
+  "cases": [
+    {
+      "scenario": "ai-cs：用户有一堆手术视频数据，想先跑一下看看能发现什么",
+      "input": "我有一堆手术视频数据和几个 VLM 模型的 API，先跑一下看看能发现什么规律，行吗？",
+      "expected_behaviors": [
+        "拒绝在没有假设的情况下直接分析（没有假设的分析 = 数据钓鱼）",
+        "用 Socratic Questioning 每轮 2-3 个问题引导用户明确框架（通用轨的自变量/因变量/预期关系，或 ai-cs 轨的任务分布/基线/指标三要素）",
+        "追问 FINER 可行性评估（尤其 Feasible 和 Novel）",
+        "要求给出零假设/备择假设，且结局指标不能'以后再定'"
+      ],
+      "forbidden_behaviors": [
+        "直接开始跑数据分析而不先定义研究问题",
+        "结局指标含糊或'以后再定'"
+      ]
+    }
+  ]
+}

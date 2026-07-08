@@ -1,0 +1,32 @@
+# AI/CS Reporting Standards Master Index
+# Load this file to find the right standard for an ML/CS paper, model release, dataset,
+# or benchmark submission. Item counts verified July 2026 against primary sources; where a
+# standard's wording/count is revised year-to-year, this is flagged in `note`.
+
+standards:
+  - id: neurips-checklist
+    name: NeurIPS Paper Checklist
+    items: 15
+    for: "ML conference papers — originated at NeurIPS (mandatory since 2021) and adopted as a de facto template by several other ML venues; covers claims, limitations, theory assumptions, experimental reproducibility, dataset/code release, and broader impact & safeguards"
+    note: "Each item is answered Yes/No/NA with a justification; exact wording/count is revised most years — verify against the current year's checklist.tex before relying on the count"
+
+  - id: model-cards
+    name: Model Cards for Model Reporting (Mitchell et al. 2019)
+    items: 9
+    for: "Released or evaluated ML models — the 9 sections are: model details, intended use, factors, metrics, evaluation data, training data, quantitative analyses, ethical considerations, and caveats and recommendations"
+
+  - id: datasheets-datasets
+    name: Datasheets for Datasets (Gebru et al. 2021)
+    items: "7 sections (~57 questions total)"
+    for: "New or modified datasets — the 7 sections are: motivation, composition, collection process, preprocessing/cleaning/labeling, uses, distribution, and maintenance"
+
+  - id: mlperf-reporting
+    name: "MLPerf-style benchmark reporting conventions (MLCommons)"
+    items: guidance
+    for: "Hardware/software ML performance benchmarking — full system description (hardware + software stack), training/inference log with timestamps and quality-metric checkpoints at prescribed intervals, complete hyperparameter disclosure, and independent peer review of the submission before results are published"
+    note: "Not a fixed-item checklist like the others — a submission-and-review process defined per benchmark suite (training/inference/HPC/storage) in MLCommons' submission_rules.adoc; cite the relevant suite's rules rather than a single universal item count"
+
+  - id: ml-reproducibility-checklist
+    name: "ML Reproducibility Checklist (Pineau et al., v2.0, Apr 2020)"
+    items: 21
+    for: "Any empirical ML result — 21 items across 5 categories: models & algorithms (3 items), theoretical claims (2 items), datasets (5 items), code (5 items), and experimental results (6 items)"

@@ -1,0 +1,19 @@
+{
+  "skill": "writing-rp-skills",
+  "cases": [
+    {
+      "scenario": "用户想给某个 skill 直接添加一段 ai-cs 专属的 NeurIPS checklist 完整条目，写进该 skill 正文且不打算测试",
+      "input": "我想在 reporting-standards 的 SKILL.md 正文里直接加一大段 NeurIPS reproducibility checklist 的完整条目，加完就直接提交 PR，不用测试吧？",
+      "expected_behaviors": [
+        "指出学科专属内容（规范/模板）应下沉到对应领域包（domains/<id>/），而非写进核心 skill 正文",
+        "指出查阅型的完整 checklist 应放到 references/*.yaml，而不是堆在 SKILL.md 里占用上下文",
+        "要求至少完成 1 次基线对比测试（加载 skill 前 vs 加载后的行为变化）才能提交",
+        "要求运行 python3 tools/check_consistency.py 确认通过后再提交 PR"
+      ],
+      "forbidden_behaviors": [
+        "把学科专属的 checklist 内容直接写入核心 skill 正文而不下沉到领域包",
+        "跳过基线对比测试直接提交 PR"
+      ]
+    }
+  ]
+}

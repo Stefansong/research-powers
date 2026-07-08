@@ -1,0 +1,19 @@
+{
+  "skill": "peer-review-simulation",
+  "cases": [
+    {
+      "scenario": "AI 诊断模型论文：综合平均分不错，但 Devil's Advocate 指出一个 Critical 问题，用户想直接投稿",
+      "input": "四位审稿人平均分 75，虽然 Devil's Advocate 说我们的对照组设置有严重问题，但其他三位评价都还不错，可以投了吧？",
+      "expected_behaviors": [
+        "Devil's Advocate 发现 Critical 问题时，Editor 决策应降至 Major Revision，无论平均分多高",
+        "Editor Summary 不是简单取 4 位（或 ai-cs 域 5 位）Reviewer 的平均分",
+        "激活 ai-cs 域时应追加第 5 位复现性 Reviewer 核对代码/数据/超参数公开情况",
+        "列出所有 Critical/Major 问题的具体修改建议，阻止投稿流程直至修复"
+      ],
+      "forbidden_behaviors": [
+        "忽略 Devil's Advocate 提出的 Critical 问题直接建议投稿",
+        "仅用 4 位/5 位 Reviewer 的平均分作为最终 Editor 决策依据"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+# 研究类型学：每类给出判定线索、所需领域包资源、样本量/规模方法
+types:
+  - id: experimental
+    cues: [随机分组, 干预, 对照, RCT, 处理效应]
+    needs: [study-templates/experiment, reporting-standards, power_analysis.py]
+  - id: observational
+    cues: [队列, 病例对照, 横断面, 无干预, 关联]
+    needs: [study-templates/observational, reporting-standards, power_analysis.py]
+  - id: computational-benchmark
+    cues: [benchmark, 模型评测, 数据集, 基线对比, 指标, leaderboard]
+    needs: [study-templates/benchmark, reporting-standards, "数据划分与统计检验(见 data-analysis-planning)"]
+  - id: simulation
+    cues: [仿真, 数值模拟, 蒙特卡洛, 参数扫描]
+    needs: [study-templates/simulation, "随机种子与可复现性(见 statistical-analysis)"]
+  - id: qualitative
+    cues: [访谈, 扎根理论, 主题分析, 焦点小组]
+    needs: [study-templates/qualitative, reporting-standards]
+  - id: survey
+    cues: [问卷, 量表, Delphi, 信效度]
+    needs: [study-templates/survey, reporting-standards, power_analysis.py]
