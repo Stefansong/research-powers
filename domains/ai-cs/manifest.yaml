@@ -1,0 +1,6 @@
+id: ai-cs
+name: AI / 计算机科学 / 工程
+literature_sources: [arxiv, semanticscholar, crossref]
+venue_types: [conference, journal]
+ethics_level: standard
+default_standards_index: reporting-standards/standards-index.yaml

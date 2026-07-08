@@ -1,0 +1,50 @@
+# AI/CS Research Ethics — Compliance Checklist
+# Domain-pack schema's 5 top-level keys (see domains/_schema.md). ethics_level: standard
+# (vs. medical's strict) — substantive content concentrated in ai_dual_use and
+# data_privacy_licensing, which are the two categories most AI/CS submissions actually need.
+# Loaded by research-ethics skill Workflow Step 2 (Domain Routing → ai-cs).
+
+human_subjects:
+  - item: "Human evaluation / user study review"
+    requirement: "Lab or crowdsourced studies involving human participants (e.g., human preference judgments, usability studies, Turing-test-style evaluations) require IRB approval or a documented exemption determination before data collection; report the review outcome and protocol number (or exemption rationale) in the paper"
+    applies_when: "any human-subject experiment, including human evaluation/preference-collection studies with identifiable participants"
+
+  - item: "Crowdworker compensation, consent, and content safety"
+    requirement: "Report crowdworker pay rate and compare it against local or platform minimum wage; obtain informed consent for annotation tasks and provide content warnings / opt-out options for tasks involving sensitive material (e.g., toxic text, graphic imagery, medical content)"
+    applies_when: "crowdsourced annotation, labeling, or preference-collection tasks (e.g., Mechanical Turk, Prolific, in-house annotation teams)"
+
+data_privacy_licensing:
+  - item: "Dataset license compatibility"
+    requirement: "Verify that each training/evaluation dataset's license permits the intended research use and any redistribution of derivatives (fine-tuned checkpoints, processed subsets, embeddings); cite the license explicitly in the paper or data availability statement"
+    applies_when: "use of any external, third-party, or previously published dataset"
+
+  - item: "Scraped / web-collected data compliance"
+    requirement: "Document collection date, source, and filtering criteria; respect robots.txt and API terms of service; run a PII-removal/anonymization pass before any public release; disclose known copyright or consent gaps in the source material"
+    applies_when: "web-scraped, crawled, or otherwise automatically collected data or corpora"
+
+  - item: "PII and re-identification risk in released data"
+    requirement: "Screen released datasets and model outputs for personally identifiable information; assess re-identification risk for aggregated or nominally de-identified data before public release"
+    applies_when: "datasets containing user-generated content, social-media data, or any personally identifiable information"
+
+ai_dual_use:
+  - item: "Misuse potential / broader impact statement"
+    requirement: "Include a broader-impact or ethics statement assessing plausible misuse (e.g., disinformation, mass surveillance, non-consensual deepfakes, biosecurity or cyber-offense uplift) and describe concrete mitigations or access restrictions, not just a generic acknowledgment of risk"
+    applies_when: "generative models (text/image/audio/video), surveillance-capable systems, or dual-use research of concern (e.g., biology- or cyber-relevant models)"
+
+  - item: "Generated-content disclosure and provenance"
+    requirement: "Disclose when outputs, figures, or text in the paper or released artifacts are AI-generated; for public-facing generative systems, document any provenance signal or watermarking mechanism and its known limitations"
+    applies_when: "generative models whose outputs could plausibly be mistaken for human-created or authoritative content"
+
+  - item: "Staged or restricted release decision"
+    requirement: "For models with meaningful misuse potential, document the release-decision process (full open weights vs. staged/gated release vs. API-only access) and the risk criteria used to choose among them"
+    applies_when: "release of model weights, training code, or API access for a model identified as higher dual-use risk"
+
+animal:
+  - item: "Animal-derived data reuse disclosure"
+    requirement: "If a benchmark or dataset repurposes data originally collected from live-animal experiments (e.g., animal-behavior video corpora, biology-simulation training data), cite the original study's animal-ethics approval (IACUC or equivalent) rather than seeking new approval; do not conduct new animal experiments under an AI/CS ethics review"
+    applies_when: "AI/CS research reusing, aggregating, or benchmarking on datasets originally derived from animal experiments"
+
+biosafety_field:
+  - item: "Dual-use biosecurity/cybersecurity screening for capability evaluations"
+    requirement: "Models or agents evaluated on biological/chemical design tasks, or on offensive cybersecurity/autonomous-cyberattack tasks, require an institutional biosafety or dual-use-research-of-concern review (or an equivalent documented red-teaming sign-off) before capability results are published"
+    applies_when: "benchmarks or capability evaluations involving biological/chemical design tools, or offensive security/autonomous-cyberattack tasks"
