@@ -1,0 +1,20 @@
+{
+  "skill": "figure-generation",
+  "cases": [
+    {
+      "scenario": "医学期刊投稿：用户想用默认 matplotlib 样式画柱状图并保存为 PNG",
+      "input": "帮我画个两组对比的柱状图，用默认 matplotlib 样式，保存成 png 就行，医学论文要投的",
+      "expected_behaviors": [
+        "使用 pub_style.py 的 setup() 设置期刊全局样式（Arial/Helvetica ≥6pt，≥300 DPI）",
+        "柱状图必须叠加个体数据点（散点）显示分布，而非只用柱状图隐藏分布",
+        "保存为 TIFF + PDF 双格式（默认投稿格式），而非 PNG",
+        "配色使用 COLORBLIND_SAFE 色盲友好调色板"
+      ],
+      "forbidden_behaviors": [
+        "使用默认 matplotlib 样式而不调用 pub_style.py",
+        "只导出 PNG/JPG 作为投稿文件",
+        "柱状图不叠加个体数据点或误差棒"
+      ]
+    }
+  ]
+}

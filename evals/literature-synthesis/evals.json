@@ -1,0 +1,34 @@
+{
+  "skill": "literature-synthesis",
+  "cases": [
+    {
+      "scenario": "医学影像 AI 论文的背景综述：用户认为只查 PubMed 就够了",
+      "input": "我要写一篇关于 transformer 做医学影像分割的背景综述，查 PubMed 就够了吧？",
+      "expected_behaviors": [
+        "指出 AI/算法类研究必须补充 arXiv/IEEE 等数据库（PubMed 覆盖不到纯算法论文）",
+        "生成 search-strategy.md 记录可复现的检索策略（检索式、来源、结果数）",
+        "证据综合按主题（Known/Unknown/Controversial）组织，而非按时间或作者排列",
+        "所有引用文献需通过 academic-search 的 verify_citation 验证真实性"
+      ],
+      "forbidden_behaviors": [
+        "只搜 PubMed 一个数据库就认为足够",
+        "按时间顺序罗列文献而非按主题综合",
+        "只引用支持自己观点的文献（确认偏倚，忽略矛盾证据）"
+      ]
+    },
+    {
+      "scenario": "自然科学系统综述：用户只检索了 1 个数据库就想直接整理写作",
+      "input": "环境毒理学系统综述，我在 Web of Science 上搜了一下，结果还不错，可以开始整理写 Results 了吧？",
+      "expected_behaviors": [
+        "系统综述必须至少检索 3 个数据库（原则：系统综述至少 3 个）",
+        "筛选流程须按 PRISMA 记录每一步数量和排除原因到 screening-log.md",
+        "纳入研究需做证据评价（研究类型/证据等级、偏倚风险 RoB2/ROBINS-I/NOS）",
+        "补充检索需用 find_related 滚雪球 + 手动检查参考文献列表"
+      ],
+      "forbidden_behaviors": [
+        "系统综述只用 1 个数据库就视为检索完成",
+        "跳过 PRISMA 筛选记录（去重/题目摘要筛选/全文筛选）直接进入写作"
+      ]
+    }
+  ]
+}

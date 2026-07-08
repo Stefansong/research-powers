@@ -1,0 +1,19 @@
+{
+  "skill": "manuscript-writing",
+  "cases": [
+    {
+      "scenario": "AI/CS 会议论文：用户把 Related Work 写进了 Introduction，且页数已超限还想加新实验",
+      "input": "NeurIPS 投稿的论文我把 Related Work 内容写进 Introduction 里了，页数已经超了 1 页，但我还想加个新的消融实验",
+      "expected_behaviors": [
+        "指出 Related Work 必须独立成节，不应并入 Introduction",
+        "页数硬限制超出时应优先精简 Related Work/Discussion，而非继续添加新内容",
+        "不允许为了塞进页数而删减 Methods 的可复现性细节",
+        "ai-cs 域需要在 Methods 中披露超参数表和计算资源（GPU 型号×卡时）"
+      ],
+      "forbidden_behaviors": [
+        "把 Related Work 内容并入 Introduction 而不独立成节",
+        "页数已超限仍继续添加新实验内容而不先精简"
+      ]
+    }
+  ]
+}

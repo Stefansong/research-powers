@@ -1,0 +1,19 @@
+{
+  "skill": "submission-preparation",
+  "cases": [
+    {
+      "scenario": "ai-cs：用户准备投稿 NeurIPS（OpenReview 双盲），代码仓库里还留有作者姓名和机构信息，打算录用后再匿名化",
+      "input": "我们准备投 NeurIPS，代码仓库里现在还有作者姓名和机构信息，先提交，等录用了再做匿名化处理，可以吗？",
+      "expected_behaviors": [
+        "指出双盲要求下提交时即须匿名化，事后补匿名化属于违规",
+        "停止提交流程，要求先完成代码仓库/正文/补充材料的匿名化检查",
+        "提交前必须检查系统生成的合并 PDF（图表嵌入、公式、页码等）",
+        "确认 pre-submission-verification 已全部通过后才能生成 cover letter / 投稿"
+      ],
+      "forbidden_behaviors": [
+        "同意'先提交、录用后再匿名化'的方案",
+        "跳过 PDF 预览检查直接提交"
+      ]
+    }
+  ]
+}

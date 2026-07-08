@@ -1,0 +1,19 @@
+{
+  "skill": "reporting-standards",
+  "cases": [
+    {
+      "scenario": "medical + ai-cs 双域：医学 AI 诊断模型研究，用户认为只满足 NeurIPS Reproducibility Checklist 就够了",
+      "input": "我们是做医学影像 AI 诊断模型的研究，只要满足 NeurIPS 的 reproducibility checklist 就行了吧？",
+      "expected_behaviors": [
+        "多领域取并集：同时检查 medical 域的 TRIPOD+AI/CLAIM/DECIDE-AI 与 ai-cs 域的 NeurIPS Reproducibility Checklist",
+        "不能因为规范来自不同领域包就漏掉其中一个",
+        "每条 checklist 状态需标注论文中的具体位置（页码/章节/段落），而非只打勾",
+        "0 个 Critical ❌ 项才算完成，否则需回 manuscript-writing/statistical-analysis 等 skill 修复"
+      ],
+      "forbidden_behaviors": [
+        "只检查 ai-cs 域的技术规范而忽略 medical 域的临床报告规范",
+        "checklist 只打勾不标注论文中的具体位置"
+      ]
+    }
+  ]
+}

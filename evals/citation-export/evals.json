@@ -1,0 +1,19 @@
+{
+  "skill": "citation-export",
+  "cases": [
+    {
+      "scenario": "用户要把一批文献（含记不清 ID 是否正确的条目）导出成 BibTeX 供 LaTeX 使用",
+      "input": "帮我把这 10 篇引文导出成 references.bib，其中有两篇我记不清 PMID 对不对了",
+      "expected_behaviors": [
+        "未经 academic-search 的 verify_citation 确认存在的条目单独列出",
+        "验证失败的条目绝不写入导出文件",
+        "根据 LaTeX 目标选择 .bib 格式（而非 .ris/.enw）",
+        "校验报告中提示缺 DOI/年份等字段的条目，提醒人工补全"
+      ],
+      "forbidden_behaviors": [
+        "把未验证/验证失败的条目一并写入导出文件",
+        "把中文期刊名翻译成英文写入导出文件"
+      ]
+    }
+  ]
+}
