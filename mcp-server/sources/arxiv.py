@@ -58,14 +58,20 @@ def _parse_entry(entry):
 def search(query, year_from=None, year_to=None, limit=20):
     """Search arXiv for ``query``, returning a list of normalized dicts.
 
-    year_from/year_to are accepted for interface parity with other sources;
-    arXiv's search API has no first-class date-range filter, so any
-    filtering by year is left to callers/aggregators.
+    year_from/year_to, when provided, are translated into arXiv's
+    ``submittedDate:[<from> TO <to>]`` clause (12-digit YYYYMMDDTTTT
+    timestamps) and ANDed onto the search query before it is handed to
+    ``requests`` for encoding.
     """
     limit = max(1, min(int(limit), MAX_LIMIT))
 
     terms = query.split()
     search_query = " AND ".join(f"all:{term}" for term in terms) if terms else query
+
+    if year_from is not None or year_to is not None:
+        from_ts = f"{int(year_from):04d}01010000" if year_from is not None else "190001010000"
+        to_ts = f"{int(year_to):04d}12312359" if year_to is not None else "299912312359"
+        search_query = f"{search_query} AND submittedDate:[{from_ts} TO {to_ts}]"
 
     params = {
         "search_query": search_query,

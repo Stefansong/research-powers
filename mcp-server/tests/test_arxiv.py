@@ -20,6 +20,39 @@ def test_multiword_query_not_double_encoded():
     assert "deep" in q["search_query"][0] and "learning" in q["search_query"][0]
 
 
+@responses.activate
+def test_no_year_filters_means_no_submitted_date_clause():
+    responses.add(
+        responses.GET,
+        "http://export.arxiv.org/api/query",
+        body='<feed xmlns="http://www.w3.org/2005/Atom"></feed>',
+        status=200,
+    )
+    arxiv.search("deep learning", limit=5)
+    sent = responses.calls[0].request.url
+    decoded = urllib.parse.unquote_plus(sent)
+    assert "submittedDate" not in decoded, (
+        f"submittedDate clause present without year filters: {decoded}"
+    )
+
+
+@responses.activate
+def test_year_from_and_year_to_add_submitted_date_range():
+    responses.add(
+        responses.GET,
+        "http://export.arxiv.org/api/query",
+        body='<feed xmlns="http://www.w3.org/2005/Atom"></feed>',
+        status=200,
+    )
+    arxiv.search("deep learning", year_from=2020, year_to=2022, limit=5)
+    sent = responses.calls[0].request.url
+    decoded = urllib.parse.unquote_plus(sent)
+    assert "submittedDate:[20200101" in decoded, decoded
+    assert "TO 20221231" in decoded, decoded
+    # anti-double-encoding regression: no literal "%2B" in the raw (still-encoded) URL
+    assert "%2B" not in sent, f"double-encoded plus in {sent}"
+
+
 ATOM_FIXTURE = """<?xml version="1.0" encoding="UTF-8"?>
 <feed xmlns="http://www.w3.org/2005/Atom">
   <entry>
