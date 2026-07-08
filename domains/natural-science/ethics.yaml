@@ -1,0 +1,70 @@
+# Natural Science Research Ethics — Compliance Checklist
+# Domain-pack schema's 5 top-level keys (see domains/_schema.md). ethics_level: standard.
+# Substantive content concentrated in biosafety_field, data_privacy_licensing, and animal — the
+# three categories most natural-science submissions (lab + field, bio/chem/physics/earth science)
+# actually need. human_subjects and ai_dual_use are kept minimal (1 entry each) since most
+# natural-science studies in this pack's scope are not human-subjects or AI-dual-use research;
+# users combining domains (e.g. field studies engaging local communities, or AI/ML-heavy natural
+# science work) should pair this file with domains/medical/ethics.yaml or domains/ai-cs/ethics.yaml.
+# Loaded by research-ethics skill Workflow Step 2 (Domain Routing → natural-science).
+
+human_subjects:
+  - item: 田野调查涉及社区/土地使用者的知情同意
+    requirement: 在原住民/地方社区土地、私人用地或需社区配合的保护区开展野外调查时，须获得相关社区、土地所有者或保护区管理机构的知情同意及许可，尊重当地文化与资源权属；涉及访谈/问卷等直接人类数据收集时另需 IRB/EC 审批或豁免
+    applies_when: 涉及在原住民社区、私人用地，或需社区配合的保护区开展的野外研究（如生态学、地球科学田野调查）
+
+animal:
+  - item: 动物伦理委员会 / IACUC-同等机构批准
+    requirement: 涉及脊椎动物（含野生动物）的实验或操作须获机构动物伦理委员会（IACUC 或所在国家/机构同等机构）批准，批准编号需记录
+    applies_when: 实验室或野外涉及脊椎动物的操作、采样、标记或长期观察研究
+
+  - item: 3R 原则（替代/减少/优化）
+    requirement: 方案须说明 Replacement（替代）、Reduction（减少）、Refinement（优化）三原则的具体落实措施，尽量减少动物使用数量与所受痛苦
+    applies_when: 所有涉及活体动物的实验设计阶段
+
+  - item: 野外操作动物福利与人道终点
+    requirement: 野外捕捉、麻醉、标记（如环志、无线电项圈/GPS 追踪器）或采样操作须遵循人道操作规范，将应激与伤害降至最低，并制定人道终点标准
+    applies_when: 野外生态学/行为学研究中涉及活体动物捕捉、标记或采样
+
+  - item: ARRIVE 报告规范
+    requirement: 论文报告应遵循 ARRIVE 2.0 指南，确保动物实验设计、样本量估算与结果报告的透明度和可重复性
+    applies_when: 拟发表涉及体内动物实验（实验室或野外）的研究论文
+
+data_privacy_licensing:
+  - item: FAIR 数据原则遵循
+    requirement: 数据集的元数据与存储应符合 FAIR 原则（可查找 Findable、可访问 Accessible、可互操作 Interoperable、可重用 Reusable），并使用标准化元数据格式便于检索
+    applies_when: 任何拟发表或共享的原始数据集、观测数据或衍生数据产品
+
+  - item: 数据仓库存储与永久标识符
+    requirement: 原始数据须存入学科认可的公共数据仓库（如 GenBank、Dryad、PANGAEA、Figshare、Zenodo），并获得永久标识符（DOI/accession number）
+    applies_when: 期刊要求数据可用性声明，或研究产生可复用的观测/实验/序列数据
+
+  - item: 原始数据可得性声明
+    requirement: 稿件须包含数据可得性声明，说明数据存放位置、访问方式及任何访问限制
+    applies_when: 所有拟发表的原始研究论文
+
+  - item: 敏感地理信息脱敏
+    requirement: 涉及濒危物种或敏感栖息地的精确地理坐标，公开数据前应模糊化处理或限制访问，防止盗猎/盗采
+    applies_when: 数据涉及濒危、受保护物种或敏感生境的精确位置信息
+
+ai_dual_use:
+  - item: 计算模型 / 基因编辑技术双重用途声明
+    requirement: 涉及可能被滥用的计算模型（如气候、传染病传播预测/模拟模型的误用）或基因编辑、合成生物学、转基因生物（GMO）相关技术（如可能用于合成有害病原体或非受控环境释放）的研究，须说明双重用途风险及缓解措施，明确不适用场景
+    applies_when: 研究开发计算模型（气候、流行病学等预测/模拟）或涉及基因编辑、合成生物学、转基因生物相关技术且存在潜在滥用风险
+
+biosafety_field:
+  - item: 野外采样与考察许可
+    requirement: 野外采样、科考须获得所在国家/地区自然保护区管理机构、林业/环保部门核发的采集许可证；境外采样需遵守当地法规及《生物多样性公约》(CBD) 相关规定
+    applies_when: 在自然保护区、国家公园或需许可的区域开展野外采样、标本采集或观测
+
+  - item: 濒危物种与 CITES 合规
+    requirement: 涉及 CITES（濒危野生动植物种国际贸易公约）附录物种的采集、运输或跨境样本交换，须取得相应出口/进口许可证
+    applies_when: 研究材料涉及 CITES 附录 I/II/III 物种或其衍生样本的采集、运输或国际共享
+
+  - item: 生物安全等级（BSL）操作规范
+    requirement: 涉及病原体、感染性材料或潜在有害生物制剂的实验须按相应生物安全等级（BSL-1 至 BSL-4）操作，并获机构生物安全委员会（IBC）批准
+    applies_when: 涉及病原体、感染性材料或需生物安全防护的实验室操作
+
+  - item: 转基因生物（GMO）环境释放审批
+    requirement: 涉及转基因生物的田间试验或环境释放须获相应监管机构批准，并遵守隔离、监测与回收规程
+    applies_when: 涉及转基因生物、基因编辑生物的田间试验或环境释放研究

@@ -1,0 +1,127 @@
+# Natural Science Venue Templates
+# Ten representative journals spanning general-science, physics, chemistry, earth-science, and
+# ecology, matching domains/_schema.md's venue-templates.yaml entry schema.
+#
+# Facts checked July 2026 via WebSearch against publisher guidance (nature.com, journals.aps.org,
+# science.org, pnas.org, researcher-resources.acs.org, onlinelibrary.wiley.com) and cross-referenced
+# across independent queries where possible. Some primary "for authors" pages sit behind
+# Springer Nature/institutional login walls and could not be fetched directly (noted per entry where
+# relevant) — those figures rest on secondary aggregator confirmation only and are hedged accordingly.
+# Two facts were WebFetch/WebSearch-verified directly against primary sources with high confidence:
+# PRL's 3,750-word / 4-page limit, and Nature's ≤150-word abstract / ≤3,500-word main text guideline.
+# Every entry's notes field says "verify current year guidelines" — a standing instruction, since
+# natural-science publishers revise length limits and article-type names (e.g. Science's "Report" vs
+# "Research Article") frequently.
+#
+# How to use:
+#   1. Find target journal by id or name
+#   2. Apply word_limit, abstract format, reference style, section structure
+#   3. Check notes for reporting-summary / data-availability / checklist requirements
+#   4. If venue not listed → use WebSearch to find current "Instructions for Authors" / "Guide for Authors"
+#
+# Fields: id, venue, type, field, word_limit, abstract, references, sections, notes
+
+templates:
+
+  - id: nature
+    venue: Nature
+    type: journal
+    field: general-science
+    word_limit: "Articles: main text ≤3,500 words, excluding abstract/Methods/references/figure legends (Methods itself typically ≤3,000 words); ≤6 display items (figures/tables)"
+    abstract: "unstructured, ≤150 words, no references"
+    references: "no hard cap stated; ~50 references as a guideline"
+    sections: [abstract, introduction (no heading — text flows from abstract), results, discussion, methods, references]
+    notes: "Reporting Summary (life-sciences statistics/materials disclosure) and Data/Code availability statements required; Extended Data figures/tables reviewed but not counted in the main display-item limit; verify current year Nature formatting guide (nature.com/nature/for-authors) for exact word/display-item counts"
+
+  - id: science
+    venue: Science
+    type: journal
+    field: general-science
+    word_limit: "Research Article main text: current author guidance reports roughly 3,000 words, plus abstract and a brief structured summary; a shorter 'Report' article type has historically existed alongside Research Articles — confirm which article type is currently offered before drafting"
+    abstract: "short, ~125 words, one paragraph"
+    references: "roughly 40-50 main-text references typical; exact cap varies by article type"
+    sections: [abstract, introduction, results, discussion, materials-and-methods, references]
+    notes: "for shorter formats, Methods often live in Supplementary Materials with only a brief in-text summary; data/materials availability statement required per AAAS editorial policy; article-type naming and length limits have changed more than once in recent years — verify current Science 'Information for Authors' page (science.org/content/page/science-information-authors) before finalizing"
+
+  - id: pnas
+    venue: "Proceedings of the National Academy of Sciences (PNAS)"
+    type: journal
+    field: general-science
+    word_limit: "~6 journal pages total (title, abstract, Significance Statement, main text, references, figure legends combined) — roughly 4,000 words of body text as a rule of thumb"
+    abstract: "unstructured, ≤250 words"
+    references: "no fixed numeric cap stated; kept proportionate to the 6-page limit"
+    sections: [abstract, significance-statement, introduction, results, discussion, materials-and-methods, references]
+    notes: "120-word Significance Statement (written for a non-specialist reader) required ahead of the abstract; the separate 'Contributed' (NAS-member) submission track was eliminated in 2022 — all submissions now go through Direct Submission; data availability statement required; verify current year PNAS Submission Guidelines (pnas.org/author-center)"
+
+  - id: nature-communications
+    venue: Nature Communications
+    type: journal
+    field: general-science
+    word_limit: "no strict limit stated; typically 3,000-5,000 words in practice"
+    abstract: "unstructured, ≤150 words"
+    references: "no strict limit"
+    sections: [abstract, introduction, results, discussion, methods, references]
+    notes: "Reporting Summary and data/code availability statements required (Nature Portfolio house style); open access with an article processing charge; verify current year Submission Guidelines for any reintroduced length guidance"
+
+  - id: cell
+    venue: Cell
+    type: journal
+    field: general-science
+    word_limit: "no fixed main-text word limit stated; length is kept in check via STAR Methods (methods moved out of the main narrative) rather than a hard word cap"
+    abstract: "unstructured, ≤150 words"
+    references: "no strict limit stated"
+    sections: [summary, introduction, results, discussion, star-methods, references]
+    notes: "Graphical Abstract, Highlights (≤4 bullet points), and an eTOC blurb required at submission (Cell Press house style); STAR Methods format with a Key Resources Table; verify current year Cell Press Information for Authors"
+
+  - id: prl
+    venue: Physical Review Letters (PRL)
+    type: journal
+    field: physics
+    word_limit: "3,750-word limit for the Letter body (abstract + main text + figure captions + references combined), compiling to ≤4 typeset two-column pages; up to 2 additional End Matter pages allowed beyond the 4-page limit"
+    abstract: "brief; counted within the 3,750-word total rather than separately capped"
+    references: "counted within the 3,750-word/4-page limit; no separate numeric cap"
+    sections: [abstract, introduction, methods, results, discussion, end-matter, references]
+    notes: "REVTeX two-column APS template mandatory; a ~100-word justification of significance/general interest required at submission; End Matter is published but sits after the main Letter and does not count against the 4-page body limit; verify current APS 'Length Guide for Physical Review Article Types' (journals.aps.org/authors/length-guide) — this fact was directly WebSearch-verified July 2026 against APS guidance"
+
+  - id: jacs
+    venue: Journal of the American Chemical Society (JACS)
+    type: journal
+    field: chemistry
+    word_limit: "ACS journals have historically offered a short 'Communication' format (~2,200-word hard limit) alongside longer full-length Articles (no strict word cap, but conventionally ~8-10 typeset journal pages); confirm which submission categories JACS currently accepts before drafting, since ACS format offerings have changed over time"
+    abstract: "unstructured, brief; a separate TOC/abstract graphic is also required (ACS landscape format, ~3.25in x 1.75in)"
+    references: "no strict numeric cap; proportionate to article length"
+    sections: [abstract, introduction, results-and-discussion, conclusion, experimental-section, references]
+    notes: "TOC graphic mandatory at submission; Data Availability Statement and, for relevant chemistry, hazard/safety-reporting norms in the Supporting Information generally expected; verify current ACS Author Guidelines (researcher-resources.acs.org, coden=jacsat) for exact word/page limits — the Communication word count above rests on secondary-source confirmation, not a directly fetched primary page"
+
+  - id: angewandte-chemie
+    venue: Angewandte Chemie International Edition
+    type: journal
+    field: chemistry
+    word_limit: "Communications: hard-capped at 4 printed pages, roughly 2,000-2,500 words equivalent (Wiley house style measures length in characters-including-spaces, not raw word count); Research Articles/Reviews: no fixed word limit, but similarly bounded by printed-page economy"
+    abstract: "brief graphical + short text abstract for Communications; longer unstructured abstract for Research Articles"
+    references: "no strict numeric cap; proportionate to article length"
+    sections: [abstract, introduction, results-and-discussion, conclusion, experimental-section, references]
+    notes: "length enforced in final typeset pages, not manuscript word count — over-length Communications are returned without review; joint Wiley/GDCh house style; verify current 'Notice to Authors' (onlinelibrary.wiley.com, journal 15213773) for exact character/page limits"
+
+  - id: nature-geoscience
+    venue: Nature Geoscience
+    type: journal
+    field: earth-science
+    word_limit: "follows Nature-family conventions: main text on the order of ~3,000 words is typical for Nature-branded research journals (shorter than flagship Nature's ~3,500-word guideline), excluding abstract/Methods/references — treat as an approximate range, not verified against a directly fetched primary page"
+    abstract: "unstructured, ≤150-200 words"
+    references: "no strict limit stated"
+    sections: [abstract, introduction, results, discussion, methods, references]
+    notes: "Reporting Summary and data/code availability statements required (Nature Portfolio house style, same family as Nature/Nature Communications above); an Earth-science alternative such as Journal of Geophysical Research (AGU) may suit authors preferring a non-Nature-family venue — its per-section (Atmospheres/Biogeosciences/Earth Surface/Oceans/Planets/Solid Earth/Space Physics) guidelines differ and were not checked here; verify current year Nature Geoscience Submission Guidelines"
+
+  - id: global-change-biology
+    venue: Global Change Biology
+    type: journal
+    field: ecology
+    word_limit: "Primary Research Articles: main body (Introduction, Materials and Methods, Results & Discussion, Acknowledgements) reported at roughly 4,000 words in current author guidance"
+    abstract: "structured, reported as roughly 250-300 words depending on source (guidance sources disagreed on the exact figure); format for this journal-type commonly uses Aim / Location / Time period / Major taxa studied / Methods / Results / Main conclusions headings typical of macroecology-style journals"
+    references: "no strict numeric cap stated"
+    sections: [abstract, introduction, materials-and-methods, results-and-discussion, acknowledgements, references]
+    notes: "Data Availability Statement required, with deposition in a recognized repository (e.g. Dryad) expected for underlying data; an ecology-society alternative such as Ecology (ESA/Wiley) is also common and has its own Data Paper/Data Availability norms; verify current year Wiley Author Guidelines for exact word/abstract-format figures, since the sources consulted for this entry did not fully agree"
+
+defaults:
+  fallback_family: nature  # unmatched natural-science journal → default to Nature-style conventions
