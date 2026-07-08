@@ -196,7 +196,7 @@ python3 ${CLAUDE_PLUGIN_ROOT}/skills/manuscript-export/scripts/export_docx.py \
 | "所有期刊/会议格式都一样" | Nature 系 Methods 放最后，JAMA 需要 Key Points，Lancet 需要 RiC panel，IEEE/ACM 会议需要 Related Work |
 | "字数不需要检查" | 超限会被 desk rejection，必须导出后检查 |
 | "表格用截图就行" | 多数期刊/会议要求可编辑的表格，不接受图片形式 |
-| "参考文献手动排版" | 用 `academic-search` Mode 6 自动格式化，减少人工错误 |
+| "参考文献手动排版" | 用 `citation-export` skill 自动格式化，减少人工错误 |
 | "Supplementary 不需要格式" | 部分期刊/会议对 Supplementary 有单独的格式要求 |
 
 ## Convergence
@@ -229,4 +229,4 @@ python3 ${CLAUDE_PLUGIN_ROOT}/skills/manuscript-export/scripts/export_docx.py \
 
 ### 可选衔接
 - 需要切换目标期刊/会议（venue） → 重新加载模板 → 重新导出
-- 需要格式化参考文献 → 调用 `academic-search` Mode 6
+- 需要格式化参考文献 → 调用 `citation-export` skill
